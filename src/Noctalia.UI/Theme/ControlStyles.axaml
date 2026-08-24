@@ -1,0 +1,636 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Noctalia.UI.Controls">
+
+    <!-- Native ScrollViewer & ScrollBar Smooth Invariants -->
+    <Style Selector="ScrollViewer">
+        <Setter Property="IsScrollInertiaEnabled" Value="True" />
+    </Style>
+
+    <!-- NoctaliaScrollBar Style with Enlarge Hover Animation -->
+    <Style Selector="controls|NoctaliaScrollBar">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaSurfaceVariantBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoctaliaOutlineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_Track"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="2">
+                    <Grid>
+                        <Border x:Name="PART_Thumb"
+                                Width="10"
+                                MinHeight="36"
+                                Background="{DynamicResource NoctaliaPrimaryBrush}"
+                                CornerRadius="5"
+                                Opacity="0.75"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <DoubleTransition Property="Width" Duration="0:0:0.18" Easing="0.25,0.1,0.25,1" />
+                                    <DoubleTransition Property="Opacity" Duration="0:0:0.18" />
+                                    <BrushTransition Property="Background" Duration="0:0:0.18" />
+                                </Transitions>
+                            </Border.Transitions>
+                        </Border>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- Hover Enlarge Transition for NoctaliaScrollBar Thumb -->
+    <Style Selector="controls|NoctaliaScrollBar /template/ Border#PART_Thumb:pointerover">
+        <Setter Property="Width" Value="14" />
+        <Setter Property="Opacity" Value="1.0" />
+        <Setter Property="Background" Value="{DynamicResource NoctaliaSecondaryBrush}" />
+    </Style>
+
+    <!-- NoctaliaSlider Style with Enlarge Knob Animation & Dynamic Icon Mute Toggle -->
+    <Style Selector="controls|NoctaliaSlider">
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+                    <TextBlock x:Name="PART_IconText"
+                               Grid.Column="0"
+                               Text="{Binding ActiveIconText, RelativeSource={RelativeSource TemplatedParent}}"
+                               IsVisible="{Binding ActiveIconText, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                               FontSize="16"
+                               Margin="0,0,10,0"
+                               VerticalAlignment="Center"
+                               Cursor="Hand"
+                               ToolTip.Tip="Click to Mute / Toggle Icon State" />
+
+                    <Grid Grid.Column="1" VerticalAlignment="Center">
+                        <Border x:Name="PART_Track"
+                                Height="8"
+                                Background="{DynamicResource NoctaliaSurfaceVariantBrush}"
+                                BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                ClipToBounds="True">
+                            <Canvas>
+                                <Border x:Name="PART_Fill"
+                                        Height="6"
+                                        Background="{DynamicResource NoctaliaPrimaryBrush}"
+                                        CornerRadius="3"
+                                        Canvas.Left="0"
+                                        Canvas.Top="0" />
+                            </Canvas>
+                        </Border>
+
+                        <!-- Canvas Overlay for Moving Thumb Knob -->
+                        <Canvas IsHitTestVisible="False" Height="16" VerticalAlignment="Center">
+                            <!-- Slider Thumb Knob with Hover Enlarge Animation -->
+                            <Border x:Name="PART_Thumb"
+                                    Width="16"
+                                    Height="16"
+                                    Canvas.Left="0"
+                                    Canvas.Top="0"
+                                    Background="{DynamicResource NoctaliaPrimaryBrush}"
+                                    BorderBrush="{DynamicResource NoctaliaSurfaceBrush}"
+                                    BorderThickness="2"
+                                    CornerRadius="10"
+                                    IsHitTestVisible="True">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <DoubleTransition Property="Width" Duration="0:0:0.18" Easing="0.25,0.1,0.25,1" />
+                                        <DoubleTransition Property="Height" Duration="0:0:0.18" Easing="0.25,0.1,0.25,1" />
+                                        <BrushTransition Property="Background" Duration="0:0:0.18" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
+                        </Canvas>
+                    </Grid>
+
+                    <TextBlock Grid.Column="2"
+                               Text="{Binding FormattedValue, RelativeSource={RelativeSource TemplatedParent}}"
+                               IsVisible="{TemplateBinding ShowValueText}"
+                               FontSize="12"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource NoctaliaOnSurfaceBrush}"
+                               Margin="12,0,0,0"
+                               VerticalAlignment="Center"
+                               MinWidth="48"
+                               TextAlignment="Right" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="controls|NoctaliaSlider /template/ Border#PART_Thumb:pointerover">
+        <Setter Property="Width" Value="22" />
+        <Setter Property="Height" Value="22" />
+        <Setter Property="Background" Value="{DynamicResource NoctaliaSecondaryBrush}" />
+    </Style>
+
+    <!-- NoctaliaSliderMenu Style (Quick Control Slider Panel) -->
+    <Style Selector="controls|NoctaliaSliderMenu">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaSurfaceVariantBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoctaliaOutlineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+                    <StackPanel Spacing="14">
+                        <!-- Header Bar -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Border Width="20" Height="20" CornerRadius="5" Background="{DynamicResource NoctaliaPrimaryBrush}">
+                                    <TextBlock Text="🎛️" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="{TemplateBinding Title}" FontWeight="Bold" FontSize="12" Foreground="{DynamicResource NoctaliaPrimaryBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Border Grid.Column="1" Background="{DynamicResource NoctaliaSurfaceBrush}" CornerRadius="6" Padding="8,3">
+                                <TextBlock Text="Quick Actions" FontSize="11" Foreground="{DynamicResource NoctaliaSecondaryBrush}" />
+                            </Border>
+                        </Grid>
+
+                        <!-- Sliders Grid -->
+                        <StackPanel Spacing="10">
+                            <controls:NoctaliaSlider IconText="🔊" MuteIconText="🔇" Value="{Binding Volume, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ValueFormat="{}{0:F0}%" />
+                            <controls:NoctaliaSlider IconText="☀️" MuteIconText="🌙" Value="{Binding Brightness, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ValueFormat="{}{0:F0}%" />
+                            <controls:NoctaliaSlider IconText="🎙️" MuteIconText="🎙️❌" Value="{Binding MicLevel, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ValueFormat="{}{0:F0}%" />
+                            <controls:NoctaliaSlider IconText="🔍" MuteIconText="🔍" Value="{Binding Scale, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Minimum="50" Maximum="200" ValueFormat="{}{0:F0}%" IsSnapToTickEnabled="True" TickFrequency="25" />
+                        </StackPanel>
+
+                        <!-- Quick Toggle Action Pills -->
+                        <Grid ColumnDefinitions="*,*,*" Margin="0,4,0,0">
+                            <controls:NoctaliaButton Grid.Column="0" Variant="Ghost" Content="🌙 Dark Mode" Margin="2" />
+                            <controls:NoctaliaButton Grid.Column="1" Variant="Ghost" Content="📶 Wi-Fi On" Margin="2" />
+                            <controls:NoctaliaButton Grid.Column="2" Variant="Ghost" Content="🎧 Headset" Margin="2" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- NoctaliaInput / TextBox Styles -->
+    <Style Selector="controls|NoctaliaInput">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaSurfaceVariantBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoctaliaOutlineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource NoctaliaRadiusMd}" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                <BrushTransition Property="Background" Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_InputBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <TextBlock Grid.Column="0"
+                                   Text="{TemplateBinding LeadIcon}"
+                                   IsVisible="{TemplateBinding LeadIcon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                   Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}"
+                                   Margin="0,0,8,0"
+                                   VerticalAlignment="Center" />
+
+                        <ScrollViewer Grid.Column="1"
+                                      HorizontalScrollBarVisibility="Hidden"
+                                      VerticalScrollBarVisibility="Hidden">
+                            <TextPresenter Name="PART_TextPresenter"
+                                           Text="{TemplateBinding Text, Mode=TwoWay}"
+                                           CaretIndex="{TemplateBinding CaretIndex}"
+                                           SelectionStart="{TemplateBinding SelectionStart}"
+                                           SelectionEnd="{TemplateBinding SelectionEnd}"
+                                           TextWrapping="{TemplateBinding TextWrapping}"
+                                           VerticalAlignment="Center" />
+                        </ScrollViewer>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{TemplateBinding Watermark}"
+                                   IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}"
+                                   Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}"
+                                   Opacity="0.6"
+                                   VerticalAlignment="Center"
+                                   IsHitTestVisible="False" />
+
+                        <TextBlock Grid.Column="2"
+                                   Text="{TemplateBinding TrailIcon}"
+                                   IsVisible="{TemplateBinding TrailIcon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                   Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}"
+                                   Margin="8,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Cursor="Hand" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="controls|NoctaliaInput:focus /template/ Border#PART_InputBorder">
+        <Setter Property="BorderBrush" Value="{DynamicResource NoctaliaPrimaryBrush}" />
+        <Setter Property="BorderThickness" Value="2" />
+    </Style>
+
+    <!-- Noctalia MenuBar & MenuItem Popups -->
+    <Style Selector="controls|NoctaliaMenuBar">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnSurfaceBrush}" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="2" />
+            </ItemsPanelTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="controls|NoctaliaMenuItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnSurfaceBrush}" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel x:Name="PART_Panel">
+                    <Border x:Name="PART_MenuBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="{TemplateBinding IconText}"
+                                       IsVisible="{TemplateBinding IconText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                       Margin="0,0,8,0"
+                                       VerticalAlignment="Center" />
+                            <ContentPresenter Grid.Column="1"
+                                              Content="{TemplateBinding Header}"
+                                              VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2"
+                                       Text="{TemplateBinding ShortcutText}"
+                                       IsVisible="{TemplateBinding ShortcutText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                       Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}"
+                                       FontSize="11"
+                                       Margin="16,0,0,0"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <Popup Name="PART_Popup"
+                           IsOpen="{TemplateBinding IsSubMenuOpen, Mode=TwoWay}"
+                           IsLightDismissEnabled="True"
+                           OverlayDismissEventPassThrough="True"
+                           Placement="Bottom">
+                        <Border Background="{DynamicResource NoctaliaSurfaceVariantBrush}"
+                                BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource NoctaliaRadiusLg}"
+                                Padding="4"
+                                Margin="0,4,0,0"
+                                BoxShadow="0 8 24 0 #60000000">
+                            <ScrollViewer>
+                                <ItemsPresenter Name="PART_ItemsPresenter"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="controls|NoctaliaMenuItem:pointerover /template/ Border#PART_MenuBorder">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaOutlineBrush}" />
+    </Style>
+
+    <!-- NoctaliaTabControl & NoctaliaTabItem Styles -->
+    <Style Selector="controls|NoctaliaTabControl">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="4" />
+            </ItemsPanelTemplate>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid RowDefinitions="Auto,*">
+                    <Border Grid.Row="0"
+                            Background="{DynamicResource NoctaliaSurfaceVariantBrush}"
+                            BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{DynamicResource NoctaliaRadiusMd}"
+                            Padding="4"
+                            Margin="0,0,0,12">
+                        <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                    </Border>
+                    <ContentPresenter Grid.Row="1"
+                                      Name="PART_SelectedContentHost"
+                                      Content="{TemplateBinding SelectedContent}"
+                                      ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="controls|NoctaliaTabItem">
+        <Setter Property="Padding" Value="16,8" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Foreground" Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_TabBorder"
+                        Background="Transparent"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="0:0:0.15" Easing="0.25,0.1,0.25,1" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="{TemplateBinding IconText}"
+                                   IsVisible="{TemplateBinding IconText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                   VerticalAlignment="Center" />
+                        <ContentPresenter Content="{TemplateBinding Header}"
+                                          VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="controls|NoctaliaTabItem:selected /template/ Border#PART_TabBorder">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaPrimaryBrush}" />
+    </Style>
+
+    <Style Selector="controls|NoctaliaTabItem:selected">
+        <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnPrimaryBrush}" />
+    </Style>
+
+    <!-- NoctaliaButton Styles -->
+    <Style Selector="controls|NoctaliaButton">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaPrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoctaliaOutlineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource NoctaliaRadiusMd}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="RenderTransform" Value="scale(1.0)" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12" Easing="0.25,0.1,0.25,1" />
+                <BrushTransition Property="Background" Duration="0:0:0.2" Easing="0.25,0.1,0.25,1" />
+                <BrushTransition Property="Foreground" Duration="0:0:0.2" Easing="0.25,0.1,0.25,1" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.2" Easing="0.25,0.1,0.25,1" />
+                <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_Border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+                        <TextBlock Text="{TemplateBinding IconText}"
+                                   IsVisible="{TemplateBinding IconText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                   FontSize="{TemplateBinding FontSize}"
+                                   VerticalAlignment="Center" />
+                        <ContentPresenter x:Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          RecognizesAccessKey="True" />
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- NoctaliaButton Hover / Pressed / Variants -->
+    <Style Selector="controls|NoctaliaButton:pointerover">
+        <Setter Property="Opacity" Value="0.9" />
+    </Style>
+
+    <Style Selector="controls|NoctaliaButton:pressed">
+        <Setter Property="Opacity" Value="0.75" />
+        <Setter Property="RenderTransform" Value="scale(0.96)" />
+    </Style>
+
+    <!-- Variant: Secondary -->
+    <Style Selector="controls|NoctaliaButton[Variant=Secondary]">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaSecondaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnSecondaryBrush}" />
+    </Style>
+
+    <!-- Variant: Ghost -->
+    <Style Selector="controls|NoctaliaButton[Variant=Ghost]">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoctaliaOutlineBrush}" />
+    </Style>
+
+    <!-- Variant: Danger -->
+    <Style Selector="controls|NoctaliaButton[Variant=Danger]">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaErrorBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnErrorBrush}" />
+    </Style>
+
+    <!-- NoctaliaCard Styles -->
+    <Style Selector="controls|NoctaliaCard">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaSurfaceVariantBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoctaliaOutlineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource NoctaliaRadiusLg}" />
+        <Setter Property="Padding" Value="14" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.25" Easing="0.25,0.1,0.25,1" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.25" Easing="0.25,0.1,0.25,1" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_CardBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+                    <Grid RowDefinitions="Auto,*">
+                        <!-- Card Header -->
+                        <Grid Grid.Row="0"
+                              ColumnDefinitions="*,Auto"
+                              Margin="0,0,0,10"
+                              IsVisible="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                            <StackPanel Grid.Column="0" Spacing="2">
+                                <TextBlock Text="{TemplateBinding Title}"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource NoctaliaOnSurfaceBrush}" />
+                                <TextBlock Text="{TemplateBinding Subtitle}"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}"
+                                           IsVisible="{TemplateBinding Subtitle, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            </StackPanel>
+                            <ContentPresenter Grid.Column="1" Content="{TemplateBinding HeaderContent}" />
+                        </Grid>
+
+                        <!-- Card Body -->
+                        <ContentPresenter Grid.Row="1"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- NoctaliaToggle Animated Switch Styles -->
+    <Style Selector="controls|NoctaliaToggle">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaOutlineBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnPrimaryBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_Track"
+                        Width="{Binding TrackWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                        Height="{Binding TrackHeight, RelativeSource={RelativeSource TemplatedParent}}"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="20"
+                        Padding="0">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="0:0:0.2" Easing="0.25,0.1,0.25,1" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <Canvas Width="{Binding TrackWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                            Height="{Binding TrackHeight, RelativeSource={RelativeSource TemplatedParent}}">
+                        <Border x:Name="PART_Thumb"
+                                Width="{Binding ThumbSize, RelativeSource={RelativeSource TemplatedParent}}"
+                                Height="{Binding ThumbSize, RelativeSource={RelativeSource TemplatedParent}}"
+                                Canvas.Top="{Binding Inset, RelativeSource={RelativeSource TemplatedParent}}"
+                                Canvas.Left="{Binding ThumbOffset, RelativeSource={RelativeSource TemplatedParent}}"
+                                Background="{DynamicResource NoctaliaOnSurfaceBrush}"
+                                CornerRadius="50">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <DoubleTransition Property="Canvas.Left" Duration="0:0:0.2" Easing="0,0,0.2,1" />
+                                    <BrushTransition Property="Background" Duration="0:0:0.2" Easing="0.25,0.1,0.25,1" />
+                                </Transitions>
+                            </Border.Transitions>
+                        </Border>
+                    </Canvas>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="controls|NoctaliaToggle:checked /template/ Border#PART_Track">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaPrimaryBrush}" />
+    </Style>
+
+    <Style Selector="controls|NoctaliaToggle:checked /template/ Border#PART_Thumb">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaOnPrimaryBrush}" />
+    </Style>
+
+    <!-- NoctaliaSegmented Styles -->
+    <Style Selector="controls|NoctaliaSegmented">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaSurfaceVariantBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoctaliaOutlineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource NoctaliaRadiusMd}" />
+        <Setter Property="Padding" Value="3" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.25" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.25" />
+            </Transitions>
+        </Setter>
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="4" />
+            </ItemsPanelTemplate>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+                    <ItemsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="controls|NoctaliaSegmented > ListBoxItem">
+        <Setter Property="Padding" Value="14,6" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Foreground" Duration="0:0:0.2" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_ItemBorder"
+                        Background="Transparent"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="0:0:0.2" Easing="0.25,0.1,0.25,1" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="controls|NoctaliaSegmented > ListBoxItem:selected /template/ Border#PART_ItemBorder">
+        <Setter Property="Background" Value="{DynamicResource NoctaliaPrimaryBrush}" />
+    </Style>
+
+    <Style Selector="controls|NoctaliaSegmented > ListBoxItem:selected">
+        <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnPrimaryBrush}" />
+    </Style>
+
+</Styles>

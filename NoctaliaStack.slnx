@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Noctalia.Core/Noctalia.Core.csproj" />
+    <Project Path="src/Noctalia.UI/Noctalia.UI.csproj" />
+    <Project Path="src/Noctalia.Wayland/Noctalia.Wayland.csproj" />
+    <Project Path="src/Noctalia.Panels/Noctalia.Panels.csproj" />
+    <Project Path="src/Noctalia.Plugins/Noctalia.Plugins.csproj" />
+    <Project Path="src/Noctalia.Demo/Noctalia.Demo.csproj" />
+  </Folder>
+  <Folder Name="/src/Apps/">
+    <Project Path="src/Apps/Noctalia.Files/Noctalia.Files.csproj" />
+    <Project Path="src/Apps/Noctalia.Write/Noctalia.Write.csproj" />
+    <Project Path="src/Apps/Noctalia.About/Noctalia.About.csproj" />
+    <Project Path="src/Apps/Noctalia.ScrollBarLab/Noctalia.ScrollBarLab.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Noctalia.Tests/Noctalia.Tests.csproj" />
+  </Folder>
+</Solution>

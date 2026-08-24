@@ -1,0 +1,675 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Noctalia.UI.Controls;assembly=Noctalia.UI"
+        x:Class="Noctalia.Demo.MainWindow"
+        Title="Noctalia C# UI Studio"
+        Width="1180" Height="760"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        Background="Transparent">
+
+    <Border Background="{DynamicResource NoctaliaSurfaceBrush}"
+            BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            ClipToBounds="True">
+        <Border.Transitions>
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.25" Easing="0.25,0.1,0.25,1" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.25" Easing="0.25,0.1,0.25,1" />
+            </Transitions>
+        </Border.Transitions>
+        <Grid RowDefinitions="Auto,*,Auto">
+
+            <!-- Titlebar Area -->
+            <Border Grid.Row="0"
+                    Height="44"
+                    Background="{DynamicResource NoctaliaSurfaceVariantBrush}"
+                    BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+                    BorderThickness="0,0,0,1"
+                    Padding="16,0">
+                <Border.Transitions>
+                    <Transitions>
+                        <BrushTransition Property="Background" Duration="0:0:0.25" />
+                        <BrushTransition Property="BorderBrush" Duration="0:0:0.25" />
+                    </Transitions>
+                </Border.Transitions>
+                <Grid ColumnDefinitions="Auto,*,Auto">
+
+                    <!-- Title & Brand Badge -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="24" Height="24" CornerRadius="6" Background="{DynamicResource NoctaliaPrimaryBrush}">
+                            <TextBlock Text="N"
+                                       Foreground="{DynamicResource NoctaliaOnPrimaryBrush}"
+                                       FontWeight="Black"
+                                       FontSize="15"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+
+                        <TextBlock Text="NOCTALIA"
+                                   FontWeight="Black"
+                                   FontSize="14"
+                                   LetterSpacing="1.2"
+                                   Foreground="{DynamicResource NoctaliaPrimaryBrush}"
+                                   VerticalAlignment="Center" />
+
+                        <Border Background="{DynamicResource NoctaliaOutlineBrush}" CornerRadius="4" Padding="6,2">
+                            <TextBlock Text="C# AVALONIA STACK v5.0"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Header Actions / Quick Info -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border x:Name="ActivePaletteBadge"
+                                Background="{DynamicResource NoctaliaOutlineBrush}"
+                                CornerRadius="12"
+                                Padding="10,4">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Ellipse Width="8" Height="8" Fill="{DynamicResource NoctaliaPrimaryBrush}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="ActivePaletteText"
+                                           Text="Noctalia (Dark)"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource NoctaliaOnSurfaceBrush}" />
+                            </StackPanel>
+                        </Border>
+
+                        <controls:NoctaliaButton x:Name="ThemeModeToggleBtn"
+                                                 Variant="Ghost"
+                                                 Size="Small"
+                                                 Content="☀️ Light / 🌙 Dark"
+                                                 Click="OnThemeModeToggleClicked" />
+
+                        <!-- Window Control Buttons -->
+                        <StackPanel Orientation="Horizontal" Spacing="6" Margin="10,0,0,0">
+                            <Button Content="—" Click="OnMinimizeClicked" Classes="WinCtrlBtn" />
+                            <Button Content="▢" Click="OnMaximizeClicked" Classes="WinCtrlBtn" />
+                            <Button Content="✕" Click="OnCloseClicked" Classes="WinCloseBtn" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Body Layout (Sidebar + Content Area) -->
+            <Grid Grid.Row="1" ColumnDefinitions="220,*">
+
+                <!-- Left Sidebar Navigation -->
+                <Border Grid.Column="0"
+                        Background="{DynamicResource NoctaliaSurfaceVariantBrush}"
+                        BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+                        BorderThickness="0,0,1,0"
+                        Padding="12">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="0:0:0.25" />
+                            <BrushTransition Property="BorderBrush" Duration="0:0:0.25" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <Grid RowDefinitions="*,Auto">
+
+                        <!-- Nav List -->
+                        <StackPanel Grid.Row="0" Spacing="6">
+                            <TextBlock Text="NAVIGATION"
+                                       FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}"
+                                       Margin="8,4,8,8" />
+
+                            <controls:NoctaliaButton x:Name="NavDashboardBtn"
+                                                     Variant="Primary"
+                                                     HorizontalAlignment="Stretch"
+                                                     HorizontalContentAlignment="Left"
+                                                     Content="🚀  Dashboard"
+                                                     Click="OnNavClicked"
+                                                     Tag="0" />
+
+                            <controls:NoctaliaButton x:Name="NavThemeStudioBtn"
+                                                     Variant="Ghost"
+                                                     HorizontalAlignment="Stretch"
+                                                     HorizontalContentAlignment="Left"
+                                                     Content="🎨  Theme Studio"
+                                                     Click="OnNavClicked"
+                                                     Tag="1" />
+
+                            <controls:NoctaliaButton x:Name="NavControlsBtn"
+                                                     Variant="Ghost"
+                                                     HorizontalAlignment="Stretch"
+                                                     HorizontalContentAlignment="Left"
+                                                     Content="🧩  UI Controls"
+                                                     Click="OnNavClicked"
+                                                     Tag="2" />
+
+                            <controls:NoctaliaButton x:Name="NavIpcLabBtn"
+                                                     Variant="Ghost"
+                                                     HorizontalAlignment="Stretch"
+                                                     HorizontalContentAlignment="Left"
+                                                     Content="🔌  IPC &amp; Interop Lab"
+                                                     Click="OnNavClicked"
+                                                     Tag="3" />
+
+                            <controls:NoctaliaButton x:Name="NavWidgetsBtn"
+                                                     Variant="Ghost"
+                                                     HorizontalAlignment="Stretch"
+                                                     HorizontalContentAlignment="Left"
+                                                     Content="💻  Desktop Widgets"
+                                                     Click="OnNavClicked"
+                                                     Tag="4" />
+                        </StackPanel>
+
+                        <!-- System Quick Metrics Card in Sidebar -->
+                        <controls:NoctaliaCard Grid.Row="1" Margin="0,12,0,0">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="DESKTOP SYSTEM"
+                                           FontSize="10"
+                                           FontWeight="Bold"
+                                           Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="CPU Load" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                                    <TextBlock x:Name="SidebarCpuText" Grid.Column="1" Text="24%" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource NoctaliaPrimaryBrush}" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="RAM Usage" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                                    <TextBlock x:Name="SidebarRamText" Grid.Column="1" Text="6.4 GB" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource NoctaliaSecondaryBrush}" />
+                                </Grid>
+                            </StackPanel>
+                        </controls:NoctaliaCard>
+                    </Grid>
+                </Border>
+
+                <!-- Right Content Region with Independent Tab ScrollViewers -->
+                <Grid Grid.Column="1">
+
+                    <!-- TAB 0: DASHBOARD OVERVIEW -->
+                    <ScrollViewer x:Name="PanelDashboard"
+                                  IsVisible="True"
+                                  Padding="20"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="16">
+
+                            <!-- Hero Welcome Banner -->
+                            <controls:NoctaliaCard Background="{DynamicResource NoctaliaSurfaceVariantBrush}" BorderBrush="{DynamicResource NoctaliaPrimaryBrush}">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Grid.Column="0" Spacing="8">
+                                        <TextBlock Text="Welcome to Noctalia C# Avalonia Stack"
+                                                   FontSize="20"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource NoctaliaPrimaryBrush}" />
+                                        <TextBlock Text="Native Wayland desktop shell aesthetic and interoperability stack for high-performance C# Linux applications."
+                                                   FontSize="13"
+                                                   Foreground="{DynamicResource NoctaliaOnSurfaceBrush}"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+
+                                    <controls:NoctaliaButton Grid.Column="1"
+                                                             Variant="Primary"
+                                                             Content="Explore Controls"
+                                                             Click="OnExploreControlsClicked"
+                                                             VerticalAlignment="Center" />
+                                </Grid>
+                            </controls:NoctaliaCard>
+
+                            <!-- Metric Cards Grid -->
+                            <UniformGrid Columns="4">
+                                <controls:NoctaliaCard Title="CPU Utilization" Subtitle="System load">
+                                    <TextBlock x:Name="DashCpuVal" Text="34.2%" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource NoctaliaPrimaryBrush}" />
+                                </controls:NoctaliaCard>
+
+                                <controls:NoctaliaCard Title="RAM Memory" Subtitle="16 GB Total">
+                                    <TextBlock x:Name="DashRamVal" Text="6.4 GB (39%)" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource NoctaliaSecondaryBrush}" />
+                                </controls:NoctaliaCard>
+
+                                <controls:NoctaliaCard Title="IPC Socket" Subtitle="Unix Socket State">
+                                    <TextBlock x:Name="DashIpcStateVal" Text="Active / Connected" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource NoctaliaTertiaryBrush}" />
+                                </controls:NoctaliaCard>
+
+                                <controls:NoctaliaCard Title="Battery Power" Subtitle="AC Charging">
+                                    <TextBlock x:Name="DashBatteryVal" Text="92% (Charging)" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource NoctaliaPrimaryBrush}" />
+                                </controls:NoctaliaCard>
+                            </UniformGrid>
+
+                            <!-- Real-time Performance Graph Card -->
+                            <controls:NoctaliaCard Title="Real-time CPU Load Graph" Subtitle="Live telemetry sample (250ms interval)">
+                                <StackPanel Spacing="10">
+                                    <Border Height="140" Background="{DynamicResource NoctaliaSurfaceBrush}" CornerRadius="6" Padding="4">
+                                        <controls:NoctaliaGraph x:Name="CpuHistoryGraph" Height="130" />
+                                    </Border>
+                                </StackPanel>
+                            </controls:NoctaliaCard>
+
+                            <!-- Quick Action Bar -->
+                            <controls:NoctaliaCard Title="Quick Desktop Shell Actions" Subtitle="Send IPC events directly to Noctalia daemon">
+                                <WrapPanel ItemWidth="220" ItemHeight="46">
+                                    <controls:NoctaliaButton Variant="Secondary" Content="🔔 Send Notification" Click="OnActionSendNotification" Margin="4" />
+                                    <controls:NoctaliaButton Variant="Secondary" Content="🚀 Toggle Launcher" Click="OnActionToggleLauncher" Margin="4" />
+                                    <controls:NoctaliaButton Variant="Secondary" Content="🎛️ Toggle Control Center" Click="OnActionToggleControlCenter" Margin="4" />
+                                    <controls:NoctaliaButton Variant="Secondary" Content="☕ Toggle Caffeine" Click="OnActionToggleCaffeine" Margin="4" />
+                                </WrapPanel>
+                            </controls:NoctaliaCard>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- TAB 1: THEME & PALETTE STUDIO -->
+                    <ScrollViewer x:Name="PanelThemeStudio"
+                                  IsVisible="False"
+                                  Padding="20"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="16">
+
+                            <TextBlock Text="🎨 Noctalia Palette Studio" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource NoctaliaPrimaryBrush}" />
+                            <TextBlock Text="Select a theme preset to test real-time smooth color cross-fading across all controls in the application." FontSize="13" />
+
+                            <!-- Preset Palettes Grid -->
+                            <UniformGrid Columns="3">
+                                <controls:NoctaliaCard Title="Noctalia (Dark)" Subtitle="Signature Midnight Gold">
+                                    <StackPanel Spacing="8">
+                                        <WrapPanel>
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#FFF59B" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#070722" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#A9AEFE" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#9BFECE" Margin="2" />
+                                        </WrapPanel>
+                                        <controls:NoctaliaButton Variant="Primary" Content="Apply Noctalia Dark" Click="OnSelectPaletteNoctaliaDark" />
+                                    </StackPanel>
+                                </controls:NoctaliaCard>
+
+                                <controls:NoctaliaCard Title="Noctalia (Light)" Subtitle="Clean Indigo Pastel">
+                                    <StackPanel Spacing="8">
+                                        <WrapPanel>
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#5D65F5" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#E6E8FA" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#8E93D8" Margin="2" />
+                                        </WrapPanel>
+                                        <controls:NoctaliaButton Variant="Secondary" Content="Apply Noctalia Light" Click="OnSelectPaletteNoctaliaLight" />
+                                    </StackPanel>
+                                </controls:NoctaliaCard>
+
+                                <controls:NoctaliaCard Title="Catppuccin Mocha" Subtitle="Soothing Pastel Dark">
+                                    <StackPanel Spacing="8">
+                                        <WrapPanel>
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#CBA6F7" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#1E1E2E" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#89B4FA" Margin="2" />
+                                        </WrapPanel>
+                                        <controls:NoctaliaButton Variant="Ghost" Content="Apply Catppuccin" Click="OnSelectPaletteCatppuccin" />
+                                    </StackPanel>
+                                </controls:NoctaliaCard>
+
+                                <controls:NoctaliaCard Title="Nord Theme" Subtitle="Arctic Blue Theme">
+                                    <StackPanel Spacing="8">
+                                        <WrapPanel>
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#88C0D0" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#2E3440" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#A3BE8C" Margin="2" />
+                                        </WrapPanel>
+                                        <controls:NoctaliaButton Variant="Ghost" Content="Apply Nord" Click="OnSelectPaletteNord" />
+                                    </StackPanel>
+                                </controls:NoctaliaCard>
+
+                                <controls:NoctaliaCard Title="Tokyo Night" Subtitle="Vibrant Neon Night">
+                                    <StackPanel Spacing="8">
+                                        <WrapPanel>
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#7AA2F7" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#1A1B26" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#BB9AF7" Margin="2" />
+                                        </WrapPanel>
+                                        <controls:NoctaliaButton Variant="Ghost" Content="Apply Tokyo Night" Click="OnSelectPaletteTokyoNight" />
+                                    </StackPanel>
+                                </controls:NoctaliaCard>
+
+                                <controls:NoctaliaCard Title="Dracula Theme" Subtitle="High Contrast Dark">
+                                    <StackPanel Spacing="8">
+                                        <WrapPanel>
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#BD93F9" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#282A36" Margin="2" />
+                                            <Border Width="24" Height="24" CornerRadius="12" Background="#50FA7B" Margin="2" />
+                                        </WrapPanel>
+                                        <controls:NoctaliaButton Variant="Ghost" Content="Apply Dracula" Click="OnSelectPaletteDracula" />
+                                    </StackPanel>
+                                </controls:NoctaliaCard>
+                            </UniformGrid>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- TAB 2: UI CONTROL GALLERY WITH DEDICATED ALWAYS-VISIBLE ACTIVE SCROLLBAR -->
+                    <ScrollViewer x:Name="PanelControls"
+                                  IsVisible="False"
+                                  Padding="20,20,30,20"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Visible">
+                        <StackPanel Spacing="16">
+
+                            <TextBlock Text="🧩 Noctalia Custom UI Component Showcase" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource NoctaliaPrimaryBrush}" />
+                            <TextBlock Text="Explore all native Noctalia control primitives styled with Material 3 design tokens." FontSize="13" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+
+                            <!-- NoctaliaTabControl Showcase -->
+                            <controls:NoctaliaCard Title="1. Noctalia TabControl System">
+                                <controls:NoctaliaTabControl Height="120">
+                                    <controls:NoctaliaTabItem Header="General" IconText="⚙️">
+                                        <StackPanel Spacing="6" Margin="0,8,0,0">
+                                            <TextBlock Text="General Configuration Options" FontWeight="Bold" />
+                                            <TextBlock Text="Noctalia desktop shell settings and runtime options." Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                                        </StackPanel>
+                                    </controls:NoctaliaTabItem>
+
+                                    <controls:NoctaliaTabItem Header="Appearance" IconText="🎨">
+                                        <StackPanel Spacing="6" Margin="0,8,0,0">
+                                            <TextBlock Text="Theme &amp; Typography Customization" FontWeight="Bold" />
+                                            <TextBlock Text="Modify font sizes, corner radii, and color roles." Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                                        </StackPanel>
+                                    </controls:NoctaliaTabItem>
+
+                                    <controls:NoctaliaTabItem Header="Advanced" IconText="⚡">
+                                        <StackPanel Spacing="6" Margin="0,8,0,0">
+                                            <TextBlock Text="IPC Socket &amp; Compositor Interop" FontWeight="Bold" />
+                                            <TextBlock Text="Configure Unix domain socket path and Wayland protocols." Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                                        </StackPanel>
+                                    </controls:NoctaliaTabItem>
+                                </controls:NoctaliaTabControl>
+                            </controls:NoctaliaCard>
+
+                            <!-- Buttons Section -->
+                            <controls:NoctaliaCard Title="2. Noctalia Button Variants &amp; Sizes">
+                                <StackPanel Spacing="12">
+                                    <WrapPanel>
+                                        <controls:NoctaliaButton Variant="Primary" Content="Primary Button" Margin="4" />
+                                        <controls:NoctaliaButton Variant="Secondary" Content="Secondary Button" Margin="4" />
+                                        <controls:NoctaliaButton Variant="Ghost" Content="Ghost Button" Margin="4" />
+                                        <controls:NoctaliaButton Variant="Danger" Content="Danger Button" Margin="4" />
+                                    </WrapPanel>
+
+                                    <WrapPanel>
+                                        <controls:NoctaliaButton Size="Small" Content="Small (32px)" Margin="4" />
+                                        <controls:NoctaliaButton Size="Medium" Content="Medium (38px)" Margin="4" />
+                                        <controls:NoctaliaButton Size="Large" Content="Large (44px)" Margin="4" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </controls:NoctaliaCard>
+
+                            <!-- Animated Toggle Switches Section -->
+                            <controls:NoctaliaCard Title="3. Noctalia Animated Toggle Switches (Click to test flip animation)">
+                                <StackPanel Spacing="12">
+                                    <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                                        <TextBlock Text="Small Switch:" VerticalAlignment="Center" />
+                                        <controls:NoctaliaToggle Size="Small" IsChecked="True" />
+
+                                        <TextBlock Text="Medium Switch:" VerticalAlignment="Center" Margin="20,0,0,0" />
+                                        <controls:NoctaliaToggle Size="Medium" IsChecked="True" />
+
+                                        <TextBlock Text="Large Switch:" VerticalAlignment="Center" Margin="20,0,0,0" />
+                                        <controls:NoctaliaToggle Size="Large" IsChecked="False" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </controls:NoctaliaCard>
+
+                            <!-- Color & Glyph Pickers -->
+                            <controls:NoctaliaCard Title="4. Color Picker &amp; Glyph Selector">
+                                <Grid ColumnDefinitions="*,*">
+                                    <controls:NoctaliaColorPicker Grid.Column="0" Margin="0,0,10,0" />
+                                    <controls:NoctaliaGlyphPicker Grid.Column="1" Margin="10,0,0,0" />
+                                </Grid>
+                            </controls:NoctaliaCard>
+
+                            <!-- Keybind Recorder & Countdown Ring -->
+                            <controls:NoctaliaCard Title="5. Keybind Recorder &amp; Countdown Ring">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Grid.Column="0" Spacing="8">
+                                        <TextBlock Text="Shortcut Keybind Recorder (Click to record):" FontWeight="SemiBold" />
+                                        <controls:NoctaliaKeybindRecorder x:Name="DemoKeybind" Width="200" HorizontalAlignment="Left" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Center" Margin="20,0,0,0">
+                                        <TextBlock Text="Countdown Ring:" FontWeight="SemiBold" />
+                                        <controls:NoctaliaCountdownRing Width="50" Height="50" Progress="0.75" />
+                                    </StackPanel>
+                                </Grid>
+                            </controls:NoctaliaCard>
+
+                            <!-- Segmented & NoctaliaInput Section -->
+                            <controls:NoctaliaCard Title="6. Segmented Control &amp; NoctaliaInput Search Field">
+                                <Grid ColumnDefinitions="*,*">
+                                    <StackPanel Grid.Column="0" Spacing="8" Margin="0,0,10,0">
+                                        <TextBlock Text="Segmented Pill Selector:" FontWeight="SemiBold" />
+                                        <controls:NoctaliaSegmented x:Name="DemoSegmented">
+                                            <ListBoxItem Content="All Items" IsSelected="True" />
+                                            <ListBoxItem Content="Favorites" />
+                                            <ListBoxItem Content="Archived" />
+                                        </controls:NoctaliaSegmented>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" Spacing="8" Margin="10,0,0,0">
+                                        <TextBlock Text="Noctalia Input / Search Field:" FontWeight="SemiBold" />
+                                        <controls:NoctaliaInput Watermark="Search desktop apps or commands..." LeadIcon="🔍" TrailIcon="✕" />
+                                    </StackPanel>
+                                </Grid>
+                            </controls:NoctaliaCard>
+
+                            <!-- Additional Showcase Card 7: Desktop Form Inputs -->
+                            <controls:NoctaliaCard Title="7. Desktop Form Fields &amp; Text Area Showcase">
+                                <StackPanel Spacing="12">
+                                    <Grid ColumnDefinitions="*,*">
+                                        <StackPanel Grid.Column="0" Spacing="6" Margin="0,0,10,0">
+                                            <TextBlock Text="Username / App ID:" FontSize="12" />
+                                            <controls:NoctaliaInput Watermark="org.noctalia.desktop" LeadIcon="👤" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1" Spacing="6" Margin="10,0,0,0">
+                                            <TextBlock Text="Unix Socket Path:" FontSize="12" />
+                                            <controls:NoctaliaInput Watermark="/run/user/1000/noctalia.sock" LeadIcon="🔌" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <TextBlock Text="Custom Config Json:" FontSize="12" />
+                                    <controls:NoctaliaInput Height="80" Watermark="theme: noctalia-dark" LeadIcon="📝" AcceptsReturn="True" />
+                                </StackPanel>
+                            </controls:NoctaliaCard>
+
+                            <!-- Additional Showcase Card 8: System Status Badges -->
+                            <controls:NoctaliaCard Title="8. Native Desktop Status Badges &amp; Indicators">
+                                <WrapPanel ItemWidth="220" ItemHeight="42">
+                                    <Border Background="#112211" BorderBrush="#9BFECE" BorderThickness="1" CornerRadius="6" Padding="8,4" Margin="4">
+                                        <TextBlock Text="🟢 Socket: Connected" Foreground="#9BFECE" FontSize="12" FontWeight="Bold" />
+                                    </Border>
+                                    <Border Background="#221111" BorderBrush="#FD4663" BorderThickness="1" CornerRadius="6" Padding="8,4" Margin="4">
+                                        <TextBlock Text="🔴 Audio: Muted" Foreground="#FD4663" FontSize="12" FontWeight="Bold" />
+                                    </Border>
+                                    <Border Background="#111122" BorderBrush="#A9AEFE" BorderThickness="1" CornerRadius="6" Padding="8,4" Margin="4">
+                                        <TextBlock Text="🔵 Compositor: Hyprland" Foreground="#A9AEFE" FontSize="12" FontWeight="Bold" />
+                                    </Border>
+                                    <Border Background="#222211" BorderBrush="#FFF59B" BorderThickness="1" CornerRadius="6" Padding="8,4" Margin="4">
+                                        <TextBlock Text="🟡 Battery: 92% AC" Foreground="#FFF59B" FontSize="12" FontWeight="Bold" />
+                                    </Border>
+                                </WrapPanel>
+                            </controls:NoctaliaCard>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- TAB 3: IPC & INTEROP LAB -->
+                    <ScrollViewer x:Name="PanelIpcLab"
+                                  IsVisible="False"
+                                  Padding="20"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="16">
+
+                            <TextBlock Text="🔌 Noctalia Unix Socket IPC Console" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource NoctaliaPrimaryBrush}" />
+
+                            <controls:NoctaliaCard Title="Active Socket Connection Target">
+                                <StackPanel Spacing="6">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock x:Name="SocketPathText" Text="Path: /run/user/1000/noctalia.sock" FontSize="13" FontFamily="Consolas, monospace" Foreground="{DynamicResource NoctaliaPrimaryBrush}" />
+                                        <TextBlock x:Name="SocketStatusBadge" Grid.Column="1" Text="CONNECTED / ACTIVE" FontWeight="Bold" Foreground="{DynamicResource NoctaliaTertiaryBrush}" />
+                                    </Grid>
+                                </StackPanel>
+                            </controls:NoctaliaCard>
+
+                            <!-- Preset IPC Dispatch Buttons -->
+                            <controls:NoctaliaCard Title="Preset Noctalia Shell IPC Verbs">
+                                <WrapPanel ItemWidth="200" ItemHeight="42">
+                                    <controls:NoctaliaButton Variant="Secondary" Content="status" Click="OnIpcSendPreset" Tag="status" Margin="4" />
+                                    <controls:NoctaliaButton Variant="Secondary" Content="panel-toggle launcher" Click="OnIpcSendPreset" Tag="panel-toggle launcher" Margin="4" />
+                                    <controls:NoctaliaButton Variant="Secondary" Content="panel-toggle control-center" Click="OnIpcSendPreset" Tag="panel-toggle control-center" Margin="4" />
+                                    <controls:NoctaliaButton Variant="Secondary" Content="volume-up" Click="OnIpcSendPreset" Tag="volume-up" Margin="4" />
+                                    <controls:NoctaliaButton Variant="Secondary" Content="caffeine-toggle" Click="OnIpcSendPreset" Tag="caffeine-toggle" Margin="4" />
+                                    <controls:NoctaliaButton Variant="Secondary" Content="color-scheme-get" Click="OnIpcSendPreset" Tag="color-scheme-get" Margin="4" />
+                                </WrapPanel>
+                            </controls:NoctaliaCard>
+
+                            <!-- Command Input Box -->
+                            <controls:NoctaliaCard Title="Execute Custom IPC Command">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <controls:NoctaliaInput x:Name="CustomIpcInput" Watermark="e.g. notification-show &quot;Hello&quot; &quot;World&quot;" LeadIcon="⚡" />
+                                    <controls:NoctaliaButton Grid.Column="1" Variant="Primary" Content="Send IPC" Click="OnIpcSendCustomClicked" Margin="8,0,0,0" />
+                                </Grid>
+                            </controls:NoctaliaCard>
+
+                            <!-- Console Output Stream -->
+                            <controls:NoctaliaCard Title="IPC Message Trace Log">
+                                <Border Height="180" Background="#040412" CornerRadius="6" Padding="10">
+                                    <ScrollViewer x:Name="IpcConsoleScroll" VerticalScrollBarVisibility="Visible">
+                                        <TextBlock x:Name="IpcConsoleLog"
+                                                   Text="[SYSTEM] Noctalia IPC Client initialized. Connected to Unix domain socket."
+                                                   FontFamily="Consolas, monospace"
+                                                   FontSize="12"
+                                                   Foreground="#9BFECE" />
+                                    </ScrollViewer>
+                                </Border>
+                            </controls:NoctaliaCard>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- TAB 4: DESKTOP WIDGETS SHOWCASE -->
+                    <ScrollViewer x:Name="PanelWidgets"
+                                  IsVisible="False"
+                                  Padding="20"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="16">
+
+                            <TextBlock Text="💻 Noctalia Native Desktop Widget Recreations" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource NoctaliaPrimaryBrush}" />
+
+                            <Grid ColumnDefinitions="*,*">
+
+                                <!-- Control Center Card Widget -->
+                                <controls:NoctaliaCard Grid.Column="0" Title="Control Center Widget" Subtitle="System Quick Toggles" Margin="0,0,10,0">
+                                    <StackPanel Spacing="12">
+                                        <UniformGrid Columns="2">
+                                            <controls:NoctaliaButton Variant="Primary" Content="📶 Wi-Fi: Connected" Margin="4" />
+                                            <controls:NoctaliaButton Variant="Secondary" Content="🎧 Audio Output" Margin="4" />
+                                            <controls:NoctaliaButton Variant="Secondary" Content="⚡ Power: Performance" Margin="4" />
+                                            <controls:NoctaliaButton Variant="Ghost" Content="🌙 Night Light" Margin="4" />
+                                        </UniformGrid>
+
+                                        <Separator Height="1" Background="{DynamicResource NoctaliaOutlineBrush}" />
+
+                                        <TextBlock Text="Speaker Output Volume:" FontSize="12" />
+                                        <Slider Value="80" Minimum="0" Maximum="100" />
+
+                                        <TextBlock Text="Display Brightness:" FontSize="12" />
+                                        <Slider Value="65" Minimum="0" Maximum="100" />
+                                    </StackPanel>
+                                </controls:NoctaliaCard>
+
+                                <!-- Media Player Widget -->
+                                <controls:NoctaliaCard Grid.Column="1" Title="MPRIS Media Widget" Subtitle="Active Audio Session" Margin="10,0,0,0">
+                                    <StackPanel Spacing="12">
+                                        <Grid ColumnDefinitions="Auto,*">
+                                            <Border Width="50" Height="50" CornerRadius="8" Background="{DynamicResource NoctaliaPrimaryBrush}">
+                                                <TextBlock Text="🎵" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+
+                                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="Synthwave Horizons" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource NoctaliaPrimaryBrush}" />
+                                                <TextBlock Text="Cybernetic Echoes — 2026 Remaster" FontSize="12" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <ProgressBar Value="45" Minimum="0" Maximum="100" Height="6" CornerRadius="3" Foreground="{DynamicResource NoctaliaPrimaryBrush}" />
+
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12">
+                                            <controls:NoctaliaButton Variant="Ghost" Content="⏮️" Size="Small" />
+                                            <controls:NoctaliaButton Variant="Primary" Content="⏸️" Size="Medium" />
+                                            <controls:NoctaliaButton Variant="Ghost" Content="⏭️" Size="Small" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </controls:NoctaliaCard>
+
+                            </Grid>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                </Grid>
+            </Grid>
+
+            <!-- Bottom Status Bar -->
+            <Border Grid.Row="2"
+                    Height="28"
+                    Background="{DynamicResource NoctaliaSurfaceVariantBrush}"
+                    BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+                    BorderThickness="0,1,0,0"
+                    Padding="16,0">
+                <Border.Transitions>
+                    <Transitions>
+                        <BrushTransition Property="Background" Duration="0:0:0.25" />
+                        <BrushTransition Property="BorderBrush" Duration="0:0:0.25" />
+                    </Transitions>
+                </Border.Transitions>
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                        <TextBlock Text="🟢 Noctalia Stack Operational" FontSize="11" Foreground="{DynamicResource NoctaliaTertiaryBrush}" />
+                        <TextBlock Text="•" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                        <TextBlock x:Name="StatusBarSocketText" Text="IPC: /run/user/1000/noctalia.sock" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <TextBlock Text="Framework: .NET 10 &amp; Avalonia 11.2" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+        </Grid>
+    </Border>
+
+    <Window.Styles>
+        <Style Selector="Button.WinCtrlBtn">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnSurfaceBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.WinCtrlBtn:pointerover /template/ Border">
+            <Setter Property="Background" Value="{DynamicResource NoctaliaOutlineBrush}" />
+        </Style>
+
+        <Style Selector="Button.WinCloseBtn">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource NoctaliaErrorBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.WinCloseBtn:pointerover /template/ Border">
+            <Setter Property="Background" Value="{DynamicResource NoctaliaErrorBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource NoctaliaOnErrorBrush}" />
+        </Style>
+    </Window.Styles>
+</Window>

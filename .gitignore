@@ -1,0 +1,25 @@
+## Build and output directories
+bin/
+obj/
+out/
+.vs/
+.idea/
+.vscode/
+
+## User-specific files
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.user
+
+## NuGet Packages
+*.nupkg
+*.snupkg
+**/packages/
+project.lock.json
+project.assets.json
+
+## OS generated files
+.DS_Store
+Thumbs.db

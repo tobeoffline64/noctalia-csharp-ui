@@ -1,0 +1,124 @@
+<controls:NoctaliaWindow xmlns="https://github.com/avaloniaui"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:controls="clr-namespace:Noctalia.UI.Controls;assembly=Noctalia.UI"
+                         x:Class="Noctalia.Write.MainWindow"
+                         Title="Noctalia Write"
+                         Width="980" Height="660"
+                         WindowStartupLocation="CenterScreen"
+                         SystemDecorations="None"
+                         Background="Transparent">
+
+    <Border Background="{DynamicResource NoctaliaSurfaceBrush}"
+            BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            ClipToBounds="True">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+            <!-- Titlebar -->
+            <Border Grid.Row="0" Height="44" Background="{DynamicResource NoctaliaSurfaceVariantBrush}" BorderBrush="{DynamicResource NoctaliaOutlineBrush}" BorderThickness="0,0,0,1" Padding="16,0">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="24" Height="24" CornerRadius="6" Background="{DynamicResource NoctaliaPrimaryBrush}">
+                            <TextBlock Text="📝" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="NOCTALIA WRITE" FontWeight="Black" FontSize="14" LetterSpacing="1.2" Foreground="{DynamicResource NoctaliaPrimaryBrush}" VerticalAlignment="Center" />
+                        <TextBlock x:Name="FileNameBadge" Text="Untitled.txt" FontSize="12" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <Button Content="—" Click="OnMinimizeClicked" Classes="WinCtrlBtn" />
+                        <Button Content="▢" Click="OnMaximizeClicked" Classes="WinCtrlBtn" />
+                        <Button Content="✕" Click="OnCloseClicked" Classes="WinCloseBtn" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- WordPad Formatting Toolbar -->
+            <Border Grid.Row="1" Height="48" Background="{DynamicResource NoctaliaSurfaceVariantBrush}" BorderBrush="{DynamicResource NoctaliaOutlineBrush}" BorderThickness="0,0,0,1" Padding="12,0">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+
+                        <!-- File Actions -->
+                        <controls:NoctaliaButton Size="Small" Variant="Primary" Content="📄 New" Click="OnNewClicked" />
+                        <controls:NoctaliaButton Size="Small" Variant="Secondary" Content="📂 Open" Click="OnOpenClicked" />
+                        <controls:NoctaliaButton Size="Small" Variant="Secondary" Content="💾 Save" Click="OnSaveClicked" />
+
+                        <Separator Width="1" Height="24" Background="{DynamicResource NoctaliaOutlineBrush}" />
+
+                        <!-- Typography Actions -->
+                        <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="B" FontWeight="Bold" Click="OnFormatBoldClicked" />
+                        <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="I" FontStyle="Italic" Click="OnFormatItalicClicked" />
+                        <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="H1" Click="OnHeading1Clicked" />
+                        <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="H2" Click="OnHeading2Clicked" />
+                        <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="```" Click="OnCodeBlockClicked" />
+                        <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="💬 Quote" Click="OnQuoteClicked" />
+
+                        <Separator Width="1" Height="24" Background="{DynamicResource NoctaliaOutlineBrush}" />
+
+                        <!-- Alignment Selector -->
+                        <controls:NoctaliaSegmented x:Name="AlignSegmented" SelectionChanged="OnAlignSelectionChanged">
+                            <ListBoxItem Content="Left" IsSelected="True" />
+                            <ListBoxItem Content="Center" />
+                            <ListBoxItem Content="Right" />
+                        </controls:NoctaliaSegmented>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Document Text Canvas -->
+            <ScrollViewer Grid.Row="2" Padding="24" VerticalScrollBarVisibility="Visible">
+                <TextBox x:Name="EditorBox"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         MinHeight="480"
+                         FontSize="14"
+                         FontFamily="Inter, Roboto, Consolas, sans-serif"
+                         Background="{DynamicResource NoctaliaSurfaceBrush}"
+                         Foreground="{DynamicResource NoctaliaOnSurfaceBrush}"
+                         BorderThickness="0"
+                         TextChanged="OnEditorTextChanged" />
+            </ScrollViewer>
+
+            <!-- Bottom Status Bar -->
+            <Border Grid.Row="3" Height="32" Background="{DynamicResource NoctaliaSurfaceVariantBrush}" BorderBrush="{DynamicResource NoctaliaOutlineBrush}" BorderThickness="0,1,0,0" Padding="16,0">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                        <TextBlock x:Name="WordCountText" Text="Words: 0" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                        <TextBlock Text="•" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                        <TextBlock x:Name="CharCountText" Text="Characters: 0" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <controls:NoctaliaSlider x:Name="FontZoomSlider" Width="170" Height="24" IconText="🔍 Font" Minimum="10" Maximum="32" Value="14" ValueFormat="{}{0:F0} pt" ValueChanged="OnFontZoomSliderChanged" />
+                        <TextBlock Text="UTF-8 | Plain Text" FontSize="11" Foreground="{DynamicResource NoctaliaPrimaryBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+
+    <Window.Styles>
+        <Style Selector="Button.WinCtrlBtn">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnSurfaceBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.WinCloseBtn">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource NoctaliaErrorBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+    </Window.Styles>
+</controls:NoctaliaWindow>

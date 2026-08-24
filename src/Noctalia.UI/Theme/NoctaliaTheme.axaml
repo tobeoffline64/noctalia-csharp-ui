@@ -1,0 +1,68 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Noctalia.UI.Theme.NoctaliaTheme">
+
+    <Styles.Resources>
+        <ResourceDictionary>
+            <!-- Native Avalonia ScrollBar Theme Resource Brushes -->
+            <SolidColorBrush x:Key="ScrollBarThumbFill" Color="#FFF59B" />
+            <SolidColorBrush x:Key="ScrollBarThumbFillPointerOver" Color="#A9AEFE" />
+            <SolidColorBrush x:Key="ScrollBarThumbFillPressed" Color="#9BFECE" />
+            <SolidColorBrush x:Key="ScrollBarTrackFill" Color="#11112D" />
+            <SolidColorBrush x:Key="ScrollBarTrackFillPointerOver" Color="#18183F" />
+            <SolidColorBrush x:Key="ScrollBarTrackBorderBrush" Color="#21215F" />
+
+            <!-- Core Color Roles (Noctalia Midnight Gold Theme Defaults) -->
+            <Color x:Key="NoctaliaPrimaryColor">#FFF59B</Color>
+            <Color x:Key="NoctaliaOnPrimaryColor">#070722</Color>
+            <Color x:Key="NoctaliaSecondaryColor">#A9AEFE</Color>
+            <Color x:Key="NoctaliaOnSecondaryColor">#070722</Color>
+            <Color x:Key="NoctaliaTertiaryColor">#9BFECE</Color>
+            <Color x:Key="NoctaliaOnTertiaryColor">#070722</Color>
+            <Color x:Key="NoctaliaErrorColor">#FD4663</Color>
+            <Color x:Key="NoctaliaOnErrorColor">#FFFFFF</Color>
+            <Color x:Key="NoctaliaSurfaceColor">#070722</Color>
+            <Color x:Key="NoctaliaOnSurfaceColor">#FFFFFF</Color>
+            <Color x:Key="NoctaliaSurfaceVariantColor">#11112D</Color>
+            <Color x:Key="NoctaliaOnSurfaceVariantColor">#A5A5C0</Color>
+            <Color x:Key="NoctaliaOutlineColor">#21215F</Color>
+            <Color x:Key="NoctaliaShadowColor">#000000</Color>
+            <Color x:Key="NoctaliaHoverColor">#1E1E48</Color>
+            <Color x:Key="NoctaliaOnHoverColor">#FFFFFF</Color>
+
+            <!-- Dynamic Resource Brushes -->
+            <SolidColorBrush x:Key="NoctaliaPrimaryBrush" Color="{StaticResource NoctaliaPrimaryColor}" />
+            <SolidColorBrush x:Key="NoctaliaOnPrimaryBrush" Color="{StaticResource NoctaliaOnPrimaryColor}" />
+            <SolidColorBrush x:Key="NoctaliaSecondaryBrush" Color="{StaticResource NoctaliaSecondaryColor}" />
+            <SolidColorBrush x:Key="NoctaliaOnSecondaryBrush" Color="{StaticResource NoctaliaOnSecondaryColor}" />
+            <SolidColorBrush x:Key="NoctaliaTertiaryBrush" Color="{StaticResource NoctaliaTertiaryColor}" />
+            <SolidColorBrush x:Key="NoctaliaOnTertiaryBrush" Color="{StaticResource NoctaliaOnTertiaryColor}" />
+            <SolidColorBrush x:Key="NoctaliaErrorBrush" Color="{StaticResource NoctaliaErrorColor}" />
+            <SolidColorBrush x:Key="NoctaliaOnErrorBrush" Color="{StaticResource NoctaliaOnErrorColor}" />
+            <SolidColorBrush x:Key="NoctaliaSurfaceBrush" Color="{StaticResource NoctaliaSurfaceColor}" />
+            <SolidColorBrush x:Key="NoctaliaOnSurfaceBrush" Color="{StaticResource NoctaliaOnSurfaceColor}" />
+            <SolidColorBrush x:Key="NoctaliaSurfaceVariantBrush" Color="{StaticResource NoctaliaSurfaceVariantColor}" />
+            <SolidColorBrush x:Key="NoctaliaOnSurfaceVariantBrush" Color="{StaticResource NoctaliaOnSurfaceVariantColor}" />
+            <SolidColorBrush x:Key="NoctaliaOutlineBrush" Color="{StaticResource NoctaliaOutlineColor}" />
+            <SolidColorBrush x:Key="NoctaliaShadowBrush" Color="{StaticResource NoctaliaShadowColor}" />
+            <SolidColorBrush x:Key="NoctaliaHoverBrush" Color="{StaticResource NoctaliaHoverColor}" />
+            <SolidColorBrush x:Key="NoctaliaOnHoverBrush" Color="{StaticResource NoctaliaOnHoverColor}" />
+
+            <!-- Corner Radii Tokens -->
+            <CornerRadius x:Key="NoctaliaRadiusSm">3</CornerRadius>
+            <CornerRadius x:Key="NoctaliaRadiusMd">6</CornerRadius>
+            <CornerRadius x:Key="NoctaliaRadiusLg">9</CornerRadius>
+            <CornerRadius x:Key="NoctaliaRadiusXl">12</CornerRadius>
+
+            <!-- Font Size Tokens -->
+            <x:Double x:Key="NoctaliaFontSizeSm">12</x:Double>
+            <x:Double x:Key="NoctaliaFontSizeMd">14</x:Double>
+            <x:Double x:Key="NoctaliaFontSizeLg">16</x:Double>
+            <x:Double x:Key="NoctaliaFontSizeXl">20</x:Double>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- Include Control Styles -->
+    <StyleInclude Source="avares://Noctalia.UI/Theme/ControlStyles.axaml" />
+
+</Styles>
