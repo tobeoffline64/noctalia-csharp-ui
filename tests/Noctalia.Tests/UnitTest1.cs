@@ -1,10 +1,17 @@
-﻿namespace Noctalia.Tests;
+using System;
+using System.Reflection;
+using Xunit;
 
-public class UnitTest1
+namespace Noctalia.Tests
 {
-    [Fact]
-    public void Test1()
+    public class TestSuiteAssemblyTests
     {
-
+        [Fact]
+        public void TestSuiteAssemblyLoadsAndValidates()
+        {
+            var asm = Assembly.GetExecutingAssembly();
+            Assert.NotNull(asm);
+            Assert.Contains("Noctalia.Tests", asm.FullName);
+        }
     }
 }

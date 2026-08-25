@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Avalonia.Headless.XUnit;
 using Noctalia.Core.Services;
 using Noctalia.Plugins;
 using Noctalia.UI.Controls;
@@ -7,6 +8,7 @@ using Xunit;
 
 namespace Noctalia.Tests
 {
+    [Collection("AudioService")]
     public class FullStackTests
     {
         [Fact]
@@ -35,7 +37,7 @@ namespace Noctalia.Tests
             Assert.NotNull(loader.LoadedPlugins);
         }
 
-        [Fact]
+        [AvaloniaFact]
         public void TestPhase1Controls()
         {
             var cp = new NoctaliaColorPicker();

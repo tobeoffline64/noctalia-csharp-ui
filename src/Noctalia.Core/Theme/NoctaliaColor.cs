@@ -29,39 +29,65 @@ namespace Noctalia.Core.Theme
         /// <summary>
         /// Creates a NoctaliaColor from a hex string e.g. "#fff59b" or "#070722" or "#80fff59b".
         /// </summary>
-        public static NoctaliaColor FromHex(string hex)
+        public static NoctaliaColor FromHex(string? hex)
         {
             if (string.IsNullOrWhiteSpace(hex))
                 return new NoctaliaColor(0, 0, 0, 255);
 
-            hex = hex.TrimStart('#');
+            return FromHex(hex.AsSpan());
+        }
+
+        /// <summary>
+        /// Creates a NoctaliaColor from a hex character span with zero allocations.
+        /// </summary>
+        public static NoctaliaColor FromHex(ReadOnlySpan<char> hex)
+        {
+            hex = hex.Trim();
+            if (hex.StartsWith('#'))
+            {
+                hex = hex.Slice(1);
+            }
 
             if (hex.Length == 6)
             {
-                byte r = byte.Parse(hex.Substring(0, 2), NumberStyles.HexNumber);
-                byte g = byte.Parse(hex.Substring(2, 2), NumberStyles.HexNumber);
-                byte b = byte.Parse(hex.Substring(4, 2), NumberStyles.HexNumber);
-                return new NoctaliaColor(r, g, b, 255);
+                if (byte.TryParse(hex.Slice(0, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte r) &&
+                    byte.TryParse(hex.Slice(2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte g) &&
+                    byte.TryParse(hex.Slice(4, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte b))
+                {
+                    return new NoctaliaColor(r, g, b, 255);
+                }
             }
-            if (hex.Length == 8)
+            else if (hex.Length == 8)
             {
-                // Format: AARRGGBB or RRGGBBAA. Noctalia uses RRGGBBAA or AARRGGBB.
-                // Standard hex: #AARRGGBB
-                byte a = byte.Parse(hex.Substring(0, 2), NumberStyles.HexNumber);
-                byte r = byte.Parse(hex.Substring(2, 2), NumberStyles.HexNumber);
-                byte g = byte.Parse(hex.Substring(4, 2), NumberStyles.HexNumber);
-                byte b = byte.Parse(hex.Substring(6, 2), NumberStyles.HexNumber);
-                return new NoctaliaColor(r, g, b, a);
+                if (byte.TryParse(hex.Slice(0, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte a) &&
+                    byte.TryParse(hex.Slice(2, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte r) &&
+                    byte.TryParse(hex.Slice(4, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte g) &&
+                    byte.TryParse(hex.Slice(6, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte b))
+                {
+                    return new NoctaliaColor(r, g, b, a);
+                }
             }
-            if (hex.Length == 3)
+            else if (hex.Length == 3)
             {
-                byte r = byte.Parse(new string(hex[0], 2), NumberStyles.HexNumber);
-                byte g = byte.Parse(new string(hex[1], 2), NumberStyles.HexNumber);
-                byte b = byte.Parse(new string(hex[2], 2), NumberStyles.HexNumber);
-                return new NoctaliaColor(r, g, b, 255);
+                if (TryHexNibble(hex[0], out int rN) &&
+                    TryHexNibble(hex[1], out int gN) &&
+                    TryHexNibble(hex[2], out int bN))
+                {
+                    return new NoctaliaColor((byte)((rN << 4) | rN), (byte)((gN << 4) | gN), (byte)((bN << 4) | bN), 255);
+                }
             }
 
             return new NoctaliaColor(0, 0, 0, 255);
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
+        private static bool TryHexNibble(char c, out int val)
+        {
+            if (c >= '0' && c <= '9') { val = c - '0'; return true; }
+            if (c >= 'a' && c <= 'f') { val = c - 'a' + 10; return true; }
+            if (c >= 'A' && c <= 'F') { val = c - 'A' + 10; return true; }
+            val = 0;
+            return false;
         }
 
         public string ToHex(bool includeAlpha = false)

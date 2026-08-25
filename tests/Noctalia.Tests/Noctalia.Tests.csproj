@@ -1,17 +1,20 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="coverlet.collector" Version="6.0.4" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
-    <PackageReference Include="xunit" Version="2.9.3" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Avalonia.Headless" />
+    <PackageReference Include="Avalonia.Headless.XUnit" />
   </ItemGroup>
 
   <ItemGroup>
@@ -24,6 +27,10 @@
     <ProjectReference Include="..\..\src\Noctalia.Wayland\Noctalia.Wayland.csproj" />
     <ProjectReference Include="..\..\src\Noctalia.Panels\Noctalia.Panels.csproj" />
     <ProjectReference Include="..\..\src\Noctalia.Plugins\Noctalia.Plugins.csproj" />
+    <ProjectReference Include="..\..\src\Apps\Noctalia.Write\Noctalia.Write.csproj" />
+    <ProjectReference Include="..\..\src\Apps\Noctalia.Files\Noctalia.Files.csproj" />
+    <ProjectReference Include="..\..\src\Apps\Noctalia.About\Noctalia.About.csproj" />
+    <ProjectReference Include="..\..\src\Apps\Noctalia.ScrollBarLab\Noctalia.ScrollBarLab.csproj" />
   </ItemGroup>
 
 </Project>

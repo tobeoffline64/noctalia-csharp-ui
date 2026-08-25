@@ -1,6 +1,7 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:controls="clr-namespace:Noctalia.UI.Controls">
+        xmlns:controls="clr-namespace:Noctalia.UI.Controls"
+        x:CompileBindings="True">
 
     <!-- Native ScrollViewer & ScrollBar Smooth Invariants -->
     <Style Selector="ScrollViewer">
@@ -15,7 +16,7 @@
         <Setter Property="CornerRadius" Value="6" />
         <Setter Property="Width" Value="16" />
         <Setter Property="Template">
-            <ControlTemplate>
+            <ControlTemplate TargetType="controls:NoctaliaScrollBar" x:DataType="controls:NoctaliaScrollBar">
                 <Border x:Name="PART_Track"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
@@ -56,12 +57,12 @@
     <Style Selector="controls|NoctaliaSlider">
         <Setter Property="Height" Value="34" />
         <Setter Property="Template">
-            <ControlTemplate>
+            <ControlTemplate TargetType="controls:NoctaliaSlider" x:DataType="controls:NoctaliaSlider">
                 <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
                     <TextBlock x:Name="PART_IconText"
                                Grid.Column="0"
-                               Text="{Binding ActiveIconText, RelativeSource={RelativeSource TemplatedParent}}"
-                               IsVisible="{Binding ActiveIconText, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                               Text="{TemplateBinding ActiveIconText}"
+                               IsVisible="{TemplateBinding ActiveIconText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                FontSize="16"
                                Margin="0,0,10,0"
                                VerticalAlignment="Center"
@@ -111,7 +112,7 @@
                     </Grid>
 
                     <TextBlock Grid.Column="2"
-                               Text="{Binding FormattedValue, RelativeSource={RelativeSource TemplatedParent}}"
+                               Text="{TemplateBinding FormattedValue}"
                                IsVisible="{TemplateBinding ShowValueText}"
                                FontSize="12"
                                FontWeight="Bold"
@@ -139,7 +140,7 @@
         <Setter Property="CornerRadius" Value="12" />
         <Setter Property="Padding" Value="16" />
         <Setter Property="Template">
-            <ControlTemplate>
+            <ControlTemplate TargetType="controls:NoctaliaSliderMenu" x:DataType="controls:NoctaliaSliderMenu">
                 <Border Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
@@ -161,10 +162,10 @@
 
                         <!-- Sliders Grid -->
                         <StackPanel Spacing="10">
-                            <controls:NoctaliaSlider IconText="🔊" MuteIconText="🔇" Value="{Binding Volume, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ValueFormat="{}{0:F0}%" />
-                            <controls:NoctaliaSlider IconText="☀️" MuteIconText="🌙" Value="{Binding Brightness, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ValueFormat="{}{0:F0}%" />
-                            <controls:NoctaliaSlider IconText="🎙️" MuteIconText="🎙️❌" Value="{Binding MicLevel, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ValueFormat="{}{0:F0}%" />
-                            <controls:NoctaliaSlider IconText="🔍" MuteIconText="🔍" Value="{Binding Scale, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Minimum="50" Maximum="200" ValueFormat="{}{0:F0}%" IsSnapToTickEnabled="True" TickFrequency="25" />
+                            <controls:NoctaliaSlider IconText="🔊" MuteIconText="🔇" Value="{TemplateBinding Volume}" ValueFormat="{}{0:F0}%" />
+                            <controls:NoctaliaSlider IconText="☀️" MuteIconText="🌙" Value="{TemplateBinding Brightness}" ValueFormat="{}{0:F0}%" />
+                            <controls:NoctaliaSlider IconText="🎙️" MuteIconText="🎙️❌" Value="{TemplateBinding MicLevel}" ValueFormat="{}{0:F0}%" />
+                            <controls:NoctaliaSlider IconText="🔍" MuteIconText="🔍" Value="{TemplateBinding Scale}" Minimum="50" Maximum="200" ValueFormat="{}{0:F0}%" IsSnapToTickEnabled="True" TickFrequency="25" />
                         </StackPanel>
 
                         <!-- Quick Toggle Action Pills -->
@@ -196,7 +197,7 @@
             </Transitions>
         </Setter>
         <Setter Property="Template">
-            <ControlTemplate>
+            <ControlTemplate TargetType="controls:NoctaliaInput" x:DataType="controls:NoctaliaInput">
                 <Border x:Name="PART_InputBorder"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
@@ -268,7 +269,7 @@
         <Setter Property="Padding" Value="10,4" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="Template">
-            <ControlTemplate>
+            <ControlTemplate TargetType="controls:NoctaliaMenuItem" x:DataType="controls:NoctaliaMenuItem">
                 <Panel x:Name="PART_Panel">
                     <Border x:Name="PART_MenuBorder"
                             Background="{TemplateBinding Background}"
@@ -330,7 +331,7 @@
             </ItemsPanelTemplate>
         </Setter>
         <Setter Property="Template">
-            <ControlTemplate>
+            <ControlTemplate TargetType="controls:NoctaliaTabControl" x:DataType="controls:NoctaliaTabControl">
                 <Grid RowDefinitions="Auto,*">
                     <Border Grid.Row="0"
                             Background="{DynamicResource NoctaliaSurfaceVariantBrush}"
@@ -363,7 +364,7 @@
             </Transitions>
         </Setter>
         <Setter Property="Template">
-            <ControlTemplate>
+            <ControlTemplate TargetType="controls:NoctaliaTabItem" x:DataType="controls:NoctaliaTabItem">
                 <Border x:Name="PART_TabBorder"
                         Background="Transparent"
                         CornerRadius="{TemplateBinding CornerRadius}"
@@ -413,7 +414,7 @@
             </Transitions>
         </Setter>
         <Setter Property="Template">
-            <ControlTemplate>
+            <ControlTemplate TargetType="controls:NoctaliaButton" x:DataType="controls:NoctaliaButton">
                 <Border x:Name="PART_Border"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
@@ -480,7 +481,7 @@
             </Transitions>
         </Setter>
         <Setter Property="Template">
-            <ControlTemplate>
+            <ControlTemplate TargetType="controls:NoctaliaCard" x:DataType="controls:NoctaliaCard">
                 <Border x:Name="PART_CardBorder"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
@@ -492,7 +493,7 @@
                         <Grid Grid.Row="0"
                               ColumnDefinitions="*,Auto"
                               Margin="0,0,0,10"
-                              IsVisible="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                              IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                             <StackPanel Grid.Column="0" Spacing="2">
                                 <TextBlock Text="{TemplateBinding Title}"
                                            FontSize="15"
@@ -521,7 +522,7 @@
         <Setter Property="Background" Value="{DynamicResource NoctaliaOutlineBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnPrimaryBrush}" />
         <Setter Property="Template">
-            <ControlTemplate>
+            <ControlTemplate TargetType="controls:NoctaliaToggle" x:DataType="controls:NoctaliaToggle">
                 <Border x:Name="PART_Track"
                         Width="{Binding TrackWidth, RelativeSource={RelativeSource TemplatedParent}}"
                         Height="{Binding TrackHeight, RelativeSource={RelativeSource TemplatedParent}}"
@@ -539,7 +540,7 @@
                                 Width="{Binding ThumbSize, RelativeSource={RelativeSource TemplatedParent}}"
                                 Height="{Binding ThumbSize, RelativeSource={RelativeSource TemplatedParent}}"
                                 Canvas.Top="{Binding Inset, RelativeSource={RelativeSource TemplatedParent}}"
-                                Canvas.Left="{Binding ThumbOffset, RelativeSource={RelativeSource TemplatedParent}}"
+                                Canvas.Left="{TemplateBinding ThumbOffset}"
                                 Background="{DynamicResource NoctaliaOnSurfaceBrush}"
                                 CornerRadius="50">
                             <Border.Transitions>
@@ -582,7 +583,7 @@
             </ItemsPanelTemplate>
         </Setter>
         <Setter Property="Template">
-            <ControlTemplate>
+            <ControlTemplate TargetType="controls:NoctaliaSegmented" x:DataType="controls:NoctaliaSegmented">
                 <Border Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
@@ -607,7 +608,7 @@
             </Transitions>
         </Setter>
         <Setter Property="Template">
-            <ControlTemplate>
+            <ControlTemplate TargetType="ListBoxItem" x:DataType="ListBoxItem">
                 <Border x:Name="PART_ItemBorder"
                         Background="Transparent"
                         CornerRadius="{TemplateBinding CornerRadius}"

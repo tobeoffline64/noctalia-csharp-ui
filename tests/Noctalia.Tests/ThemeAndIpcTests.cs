@@ -6,6 +6,7 @@ using Xunit;
 
 namespace Noctalia.Tests
 {
+    [Collection("ThemeManager")]
     public class ThemeAndIpcTests
     {
         [Fact]

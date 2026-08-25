@@ -1,0 +1,61 @@
+<Directives xmlns="http://schemas.microsoft.com/netfx/2013/01/metadata">
+  <Application>
+    <!-- Avalonia Base Core Types -->
+    <Assembly Name="Avalonia.Base" Dynamic="Required All">
+      <Type Name="Avalonia.AvaloniaObject" Dynamic="Required All" />
+      <Type Name="Avalonia.StyledElement" Dynamic="Required All" />
+      <Type Name="Avalonia.Visual" Dynamic="Required All" />
+      <Type Name="Avalonia.Layout.Layoutable" Dynamic="Required All" />
+      <Type Name="Avalonia.Input.InputElement" Dynamic="Required All" />
+      <Type Name="Avalonia.Interactivity.Interactive" Dynamic="Required All" />
+      <Type Name="Avalonia.Media.Color" Dynamic="Required All" />
+      <Type Name="Avalonia.Media.SolidColorBrush" Dynamic="Required All" />
+      <Type Name="Avalonia.Media.Immutable.ImmutableSolidColorBrush" Dynamic="Required All" />
+      <Type Name="Avalonia.Media.TextFormatting.ITextSource" Dynamic="Required All" />
+      <Type Name="Avalonia.Media.TextFormatting.TextCharacters" Dynamic="Required All" />
+      <Type Name="Avalonia.Media.TextFormatting.TextEndOfParagraph" Dynamic="Required All" />
+      <Type Name="Avalonia.Media.TextFormatting.TextRun" Dynamic="Required All" />
+    </Assembly>
+
+    <!-- Avalonia Platform & Subsystems -->
+    <Assembly Name="Avalonia.Wayland" Dynamic="Required All" />
+    <Assembly Name="Avalonia.FreeDesktop" Dynamic="Required All" />
+    <Assembly Name="Avalonia.Themes.Fluent" Dynamic="Required All" />
+    <Assembly Name="Avalonia.Fonts.Inter" Dynamic="Required All" />
+    <Assembly Name="Avalonia.Skia" Dynamic="Required All" />
+
+    <!-- Avalonia Controls & Layout Engine -->
+    <Assembly Name="Avalonia.Controls" Dynamic="Required All">
+      <Type Name="Avalonia.Controls.Window" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.Control" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.Panel" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.Grid" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.Border" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.TextBlock" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.TextBox" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.ScrollViewer" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.ItemsControl" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.ListBox" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.StackPanel" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.Canvas" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.Primitives.ScrollBar" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.Primitives.TemplatedControl" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.Primitives.RangeBase" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.Primitives.ToggleButton" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.Shapes.Rectangle" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.Shapes.Path" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.ContentControl" Dynamic="Required All" />
+      <Type Name="Avalonia.Controls.Presenters.ContentPresenter" Dynamic="Required All" />
+    </Assembly>
+
+    <!-- Avalonia Markup & Compiled XAML Loader -->
+    <Assembly Name="Avalonia.Markup.Xaml" Dynamic="Required All" />
+
+    <!-- Noctalia Framework Assemblies -->
+    <Assembly Name="Noctalia.Core" Dynamic="Required All" />
+    <Assembly Name="Noctalia.UI" Dynamic="Required All" />
+    <Assembly Name="Noctalia.Wayland" Dynamic="Required All" />
+    <Assembly Name="Noctalia.Panels" Dynamic="Required All" />
+    <Assembly Name="Noctalia.Plugins" Dynamic="Required All" />
+  </Application>
+</Directives>
