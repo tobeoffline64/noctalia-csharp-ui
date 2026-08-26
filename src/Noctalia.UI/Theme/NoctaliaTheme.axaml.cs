@@ -31,33 +31,42 @@ namespace Noctalia.UI.Theme
         {
             if (Resources is ResourceDictionary dict)
             {
-                dict["NoctaliaPrimaryBrush"] = ToAvaloniaBrush(palette.Primary, 1.0f);
-                dict["NoctaliaOnPrimaryBrush"] = ToAvaloniaBrush(palette.OnPrimary, 1.0f);
-                dict["NoctaliaSecondaryBrush"] = ToAvaloniaBrush(palette.Secondary, 1.0f);
-                dict["NoctaliaOnSecondaryBrush"] = ToAvaloniaBrush(palette.OnSecondary, 1.0f);
-                dict["NoctaliaTertiaryBrush"] = ToAvaloniaBrush(palette.Tertiary, 1.0f);
-                dict["NoctaliaOnTertiaryBrush"] = ToAvaloniaBrush(palette.OnTertiary, 1.0f);
-                dict["NoctaliaErrorBrush"] = ToAvaloniaBrush(palette.Error, 1.0f);
-                dict["NoctaliaOnErrorBrush"] = ToAvaloniaBrush(palette.OnError, 1.0f);
+                SetOrUpdateBrush(dict, "NoctaliaPrimaryBrush", palette.Primary, 1.0f);
+                SetOrUpdateBrush(dict, "NoctaliaOnPrimaryBrush", palette.OnPrimary, 1.0f);
+                SetOrUpdateBrush(dict, "NoctaliaSecondaryBrush", palette.Secondary, 1.0f);
+                SetOrUpdateBrush(dict, "NoctaliaOnSecondaryBrush", palette.OnSecondary, 1.0f);
+                SetOrUpdateBrush(dict, "NoctaliaTertiaryBrush", palette.Tertiary, 1.0f);
+                SetOrUpdateBrush(dict, "NoctaliaOnTertiaryBrush", palette.OnTertiary, 1.0f);
+                SetOrUpdateBrush(dict, "NoctaliaErrorBrush", palette.Error, 1.0f);
+                SetOrUpdateBrush(dict, "NoctaliaOnErrorBrush", palette.OnError, 1.0f);
 
                 // Background surfaces with dynamic alpha transparency
-                dict["NoctaliaSurfaceBrush"] = ToAvaloniaBrush(palette.Surface, transparency.BackgroundOpacity);
-                dict["NoctaliaSurfaceVariantBrush"] = ToAvaloniaBrush(palette.SurfaceVariant, transparency.SurfaceVariantOpacity);
-                dict["NoctaliaCardBrush"] = ToAvaloniaBrush(palette.SurfaceVariant, transparency.CardOpacity);
+                SetOrUpdateBrush(dict, "NoctaliaSurfaceBrush", palette.Surface, transparency.BackgroundOpacity);
+                SetOrUpdateBrush(dict, "NoctaliaSurfaceVariantBrush", palette.SurfaceVariant, transparency.SurfaceVariantOpacity);
+                SetOrUpdateBrush(dict, "NoctaliaCardBrush", palette.SurfaceVariant, transparency.CardOpacity);
 
-                dict["NoctaliaOnSurfaceBrush"] = ToAvaloniaBrush(palette.OnSurface, 1.0f);
-                dict["NoctaliaOnSurfaceVariantBrush"] = ToAvaloniaBrush(palette.OnSurfaceVariant, 1.0f);
-                dict["NoctaliaOutlineBrush"] = ToAvaloniaBrush(palette.Outline, 0.85f);
-                dict["NoctaliaShadowBrush"] = ToAvaloniaBrush(palette.Shadow, 0.40f);
-                dict["NoctaliaHoverBrush"] = ToAvaloniaBrush(palette.Hover, 0.35f);
-                dict["NoctaliaOnHoverBrush"] = ToAvaloniaBrush(palette.OnHover, 1.0f);
+                SetOrUpdateBrush(dict, "NoctaliaOnSurfaceBrush", palette.OnSurface, 1.0f);
+                SetOrUpdateBrush(dict, "NoctaliaOnSurfaceVariantBrush", palette.OnSurfaceVariant, 1.0f);
+                SetOrUpdateBrush(dict, "NoctaliaOutlineBrush", palette.Outline, 0.85f);
+                SetOrUpdateBrush(dict, "NoctaliaShadowBrush", palette.Shadow, 0.40f);
+                SetOrUpdateBrush(dict, "NoctaliaHoverBrush", palette.Hover, 0.35f);
+                SetOrUpdateBrush(dict, "NoctaliaOnHoverBrush", palette.OnHover, 1.0f);
             }
         }
 
-        private static IBrush ToAvaloniaBrush(NoctaliaColor color, float alphaMultiplier)
+        private static void SetOrUpdateBrush(ResourceDictionary dict, string key, NoctaliaColor color, float alphaMultiplier)
         {
             byte a = (byte)Math.Clamp(color.A * alphaMultiplier, 0, 255);
-            return new SolidColorBrush(Color.FromArgb(a, color.R, color.G, color.B));
+            var avaloniaColor = Color.FromArgb(a, color.R, color.G, color.B);
+
+            if (dict.TryGetValue(key, out var existing) && existing is SolidColorBrush solidBrush)
+            {
+                solidBrush.Color = avaloniaColor;
+            }
+            else
+            {
+                dict[key] = new SolidColorBrush(avaloniaColor);
+            }
         }
     }
 }

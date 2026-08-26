@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Noctalia About
+Comment=System Telemetry and Quick Controls for Noctalia
+Exec=Noctalia.About
+Icon=help-about
+Terminal=false
+Type=Application
+Categories=System;Monitor;
+StartupNotify=true
+StartupWMClass=com.noctalia.about
+X-Wayland-AppID=com.noctalia.about

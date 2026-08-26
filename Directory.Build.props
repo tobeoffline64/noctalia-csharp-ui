@@ -32,6 +32,12 @@
     <RuntimeHostConfigurationOption Include="System.Globalization.Invariant" Value="false" />
   </ItemGroup>
 
+  <!-- Centralized Trimmer Directives & Root Assemblies -->
+  <ItemGroup>
+    <Using Include="Noctalia.Core.Platform" />
+    <RdXmlFile Include="$(MSBuildThisFileDirectory)src/Noctalia.Core/rd.xml" Condition="Exists('$(MSBuildThisFileDirectory)src/Noctalia.Core/rd.xml')" />
+  </ItemGroup>
+
   <!-- Global Release / Native AOT Optimization Settings -->
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <PublishAot Condition="'$(OutputType)' == 'WinExe' Or '$(OutputType)' == 'Exe'">true</PublishAot>

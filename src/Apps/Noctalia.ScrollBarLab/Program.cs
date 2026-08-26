@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Noctalia.Wayland;
 
 namespace Noctalia.ScrollBarLab
 {
@@ -12,6 +13,7 @@ namespace Noctalia.ScrollBarLab
         public static AppBuilder BuildAvaloniaApp()
             => AppBuilder.Configure<App>()
                 .UsePlatformDetect()
+                .UseNoctaliaWayland()
                 .WithInterFont()
                 .LogToTrace();
     }

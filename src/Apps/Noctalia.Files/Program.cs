@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Noctalia.Wayland;
 
 namespace Noctalia.Files
 {
@@ -12,6 +13,7 @@ namespace Noctalia.Files
         public static AppBuilder BuildAvaloniaApp()
             => AppBuilder.Configure<App>()
                 .UsePlatformDetect()
+                .UseNoctaliaWayland()
                 .WithInterFont()
                 .LogToTrace();
     }

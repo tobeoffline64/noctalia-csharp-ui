@@ -15,7 +15,7 @@ namespace Noctalia.Tests.Benchmarks
             var channel = Channel.CreateUnbounded<byte[]>();
             int processedThemeUpdates = 0;
 
-            // Consumer simulates theme update handler with 50ms debounce
+            // Consumer simulates theme update handler with 50ms sliding debounce
             var consumerTask = Task.Run(async () =>
             {
                 while (await channel.Reader.WaitToReadAsync())
@@ -25,10 +25,19 @@ namespace Noctalia.Tests.Benchmarks
                     {
                         lastJson = item;
                     }
-                    await Task.Delay(50); // Debounce window
-                    while (channel.Reader.TryRead(out var item))
+                    while (true)
                     {
-                        lastJson = item;
+                        await Task.Delay(50); // Debounce window
+                        if (channel.Reader.TryRead(out var item))
+                        {
+                            lastJson = item;
+                            while (channel.Reader.TryRead(out item))
+                            {
+                                lastJson = item;
+                            }
+                            continue;
+                        }
+                        break;
                     }
                     if (lastJson != null)
                     {

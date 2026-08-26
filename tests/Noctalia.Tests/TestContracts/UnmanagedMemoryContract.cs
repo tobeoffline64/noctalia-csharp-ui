@@ -186,18 +186,4 @@ namespace Noctalia.Tests.TestContracts
         }
     }
 
-    /// <summary>
-    /// Contract implementation of MatugenTokenParser using zero-allocation Utf8JsonReader.
-
-
-    /// <summary>
-    /// Pure Wayland platform options contract.
-    /// </summary>
-    public sealed class NoctaliaWaylandOptions
-    {
-        public bool UseDmabufSwapchain { get; set; } = true;
-        public bool BypassX11 { get; set; } = true;
-        public string AppId { get; set; } = "org.noctalia.app";
-        public bool EnableLayerShell { get; set; } = true;
-    }
 }

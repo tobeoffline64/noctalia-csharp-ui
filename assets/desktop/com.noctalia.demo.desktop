@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Noctalia Design Studio
+Comment=Interactive Design System & Component Showcase for Noctalia Shell
+Exec=Noctalia.Demo
+Icon=preferences-desktop-theme
+Terminal=false
+Type=Application
+Categories=Development;Utility;Design;
+StartupNotify=true
+StartupWMClass=com.noctalia.demo
+X-Wayland-AppID=com.noctalia.demo

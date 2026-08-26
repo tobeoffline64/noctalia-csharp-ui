@@ -1,0 +1,37 @@
+# Noctalia C# Avalonia Window Rules for Umbriel Wayland Compositor
+# Place this in ~/.config/umbriel/config.toml or include it via config import
+
+[[window_rule]]
+match.app_id = "^com\\.noctalia\\..*"
+opacity = 0.92
+blur = true
+blur_ignore_alpha = 0.1
+default_floating = false
+
+[[window_rule]]
+match.app_id = "^com\\.noctalia\\.scrollbarlab$"
+default_floating = true
+default_size = [1180, 800]
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^com\\.noctalia\\.about$"
+default_floating = true
+default_size = [740, 580]
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^com\\.noctalia\\.demo$"
+default_floating = true
+default_size = [1200, 800]
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^com\\.noctalia\\.write$"
+default_floating = false
+default_size = [960, 680]
+
+[[window_rule]]
+match.app_id = "^com\\.noctalia\\.files$"
+default_floating = false
+default_size = [1020, 680]

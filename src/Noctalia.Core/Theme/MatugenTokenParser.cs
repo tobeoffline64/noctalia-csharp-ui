@@ -82,7 +82,19 @@ public sealed class MatugenTokenParser : IMatugenTokenParser
             }
             else if (reader.TokenType == JsonTokenType.String && currentTarget != PropertyTarget.None)
             {
-                if (TryParseHexUtf8(reader.ValueSpan, out NoctaliaColor color))
+                if (currentTarget == PropertyTarget.IsDark)
+                {
+                    var val = reader.ValueSpan;
+                    if (val.SequenceEqual("light"u8) || val.SequenceEqual("Light"u8))
+                    {
+                        isDark = false;
+                    }
+                    else if (val.SequenceEqual("dark"u8) || val.SequenceEqual("Dark"u8))
+                    {
+                        isDark = true;
+                    }
+                }
+                else if (TryParseHexUtf8(reader.ValueSpan, out NoctaliaColor color))
                 {
                     switch (currentTarget)
                     {
@@ -175,7 +187,7 @@ public sealed class MatugenTokenParser : IMatugenTokenParser
         if (prop.SequenceEqual("shadow"u8)) return PropertyTarget.Shadow;
         if (prop.SequenceEqual("hover"u8)) return PropertyTarget.Hover;
         if (prop.SequenceEqual("onhover"u8)) return PropertyTarget.OnHover;
-        if (prop.SequenceEqual("isdark"u8) || prop.SequenceEqual("dark"u8)) return PropertyTarget.IsDark;
+        if (prop.SequenceEqual("isdark"u8) || prop.SequenceEqual("dark"u8) || prop.SequenceEqual("thememode"u8) || prop.SequenceEqual("mode"u8)) return PropertyTarget.IsDark;
 
         return PropertyTarget.None;
     }

@@ -17,9 +17,7 @@
       <Type Name="Avalonia.Media.TextFormatting.TextRun" Dynamic="Required All" />
     </Assembly>
 
-    <!-- Avalonia Platform & Subsystems -->
-    <Assembly Name="Avalonia.Wayland" Dynamic="Required All" />
-    <Assembly Name="Avalonia.FreeDesktop" Dynamic="Required All" />
+    <!-- Avalonia Themes & Subsystems -->
     <Assembly Name="Avalonia.Themes.Fluent" Dynamic="Required All" />
     <Assembly Name="Avalonia.Fonts.Inter" Dynamic="Required All" />
     <Assembly Name="Avalonia.Skia" Dynamic="Required All" />
@@ -55,7 +53,5 @@
     <Assembly Name="Noctalia.Core" Dynamic="Required All" />
     <Assembly Name="Noctalia.UI" Dynamic="Required All" />
     <Assembly Name="Noctalia.Wayland" Dynamic="Required All" />
-    <Assembly Name="Noctalia.Panels" Dynamic="Required All" />
-    <Assembly Name="Noctalia.Plugins" Dynamic="Required All" />
   </Application>
 </Directives>

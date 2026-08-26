@@ -110,13 +110,20 @@ public sealed class NoctaliaThemeWatcher : INoctaliaThemeWatcher
         {
             while (!_cts.IsCancellationRequested && await reader.WaitToReadAsync(_cts.Token))
             {
+                // Drain current queue
                 while (reader.TryRead(out _)) { }
 
-                // 50ms Debounce delay
-                await Task.Delay(50, _cts.Token);
-
-                // Drain any additional events during delay
-                while (reader.TryRead(out _)) { }
+                // Sliding window debounce: wait until silence for 50ms
+                while (true)
+                {
+                    await Task.Delay(50, _cts.Token);
+                    if (reader.TryRead(out _))
+                    {
+                        while (reader.TryRead(out _)) { }
+                        continue;
+                    }
+                    break;
+                }
 
                 await ReloadThemeAsync();
             }

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Noctalia Files
+Comment=Native File Manager for Noctalia Wayland Shell
+Exec=Noctalia.Files %U
+Icon=system-file-manager
+Terminal=false
+Type=Application
+Categories=System;FileManager;Utility;
+StartupNotify=true
+StartupWMClass=com.noctalia.files
+X-Wayland-AppID=com.noctalia.files

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Noctalia ScrollBar Lab
+Comment=Wayland Transparency and Custom Controls Diagnostic Suite
+Exec=Noctalia.ScrollBarLab
+Icon=preferences-desktop-theme
+Terminal=false
+Type=Application
+Categories=Development;Utility;
+StartupNotify=true
+StartupWMClass=com.noctalia.scrollbarlab
+X-Wayland-AppID=com.noctalia.scrollbarlab

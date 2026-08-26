@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 
@@ -28,8 +29,19 @@ namespace Noctalia.Core.Interop
         private DateTime _lastReadTime = DateTime.UtcNow;
         private Random _random = new Random();
 
+        private SystemMetrics? _cachedMetrics;
+        private long _lastMetricsTimestamp;
+        private bool? _batteryAvailable;
+
         public SystemMetrics GetMetrics()
         {
+            long now = Stopwatch.GetTimestamp();
+            double elapsedMs = (now - _lastMetricsTimestamp) * 1000.0 / Stopwatch.Frequency;
+            if (_cachedMetrics != null && elapsedMs < 20.0)
+            {
+                return _cachedMetrics;
+            }
+
             var metrics = new SystemMetrics();
             metrics.BatteryPercent = 92f;
             metrics.IsCharging = true;
@@ -39,6 +51,8 @@ namespace Noctalia.Core.Interop
             ReadMemoryUsage(metrics);
             ReadBatteryInfo(metrics);
 
+            _cachedMetrics = metrics;
+            _lastMetricsTimestamp = now;
             return metrics;
         }
 
@@ -48,10 +62,12 @@ namespace Noctalia.Core.Interop
             {
                 if (File.Exists("/proc/stat"))
                 {
-                    string[] lines = File.ReadAllLines("/proc/stat");
-                    if (lines.Length > 0 && lines[0].StartsWith("cpu "))
+                    using var stream = new FileStream("/proc/stat", FileMode.Open, FileAccess.Read, FileShare.Read, 512, FileOptions.SequentialScan);
+                    using var reader = new StreamReader(stream);
+                    string? firstLine = reader.ReadLine();
+                    if (firstLine != null && firstLine.StartsWith("cpu "))
                     {
-                        string[] parts = lines[0].Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                        string[] parts = firstLine.Split(' ', StringSplitOptions.RemoveEmptyEntries);
                         if (parts.Length >= 8)
                         {
                             ulong user = ulong.Parse(parts[1]);
@@ -97,16 +113,21 @@ namespace Noctalia.Core.Interop
             {
                 if (File.Exists("/proc/meminfo"))
                 {
-                    string[] lines = File.ReadAllLines("/proc/meminfo");
+                    using var stream = new FileStream("/proc/meminfo", FileMode.Open, FileAccess.Read, FileShare.Read, 1024, FileOptions.SequentialScan);
+                    using var reader = new StreamReader(stream);
+                    string? line;
                     double memTotalKb = 0;
                     double memAvailableKb = 0;
 
-                    foreach (var line in lines)
+                    while ((line = reader.ReadLine()) != null)
                     {
                         if (line.StartsWith("MemTotal:"))
                             memTotalKb = ParseKb(line);
                         else if (line.StartsWith("MemAvailable:"))
                             memAvailableKb = ParseKb(line);
+
+                        if (memTotalKb > 0 && memAvailableKb > 0)
+                            break;
                     }
 
                     if (memTotalKb > 0)
@@ -130,38 +151,50 @@ namespace Noctalia.Core.Interop
 
         private void ReadBatteryInfo(SystemMetrics metrics)
         {
+            if (_batteryAvailable == false)
+                return;
+
             try
             {
                 string batteryPath = "/sys/class/power_supply/BAT0/capacity";
                 if (File.Exists(batteryPath))
                 {
+                    _batteryAvailable = true;
                     string cap = File.ReadAllText(batteryPath).Trim();
                     if (float.TryParse(cap, out float val))
                     {
                         metrics.BatteryPercent = val;
                     }
-                }
 
-                string statusPath = "/sys/class/power_supply/BAT0/status";
-                if (File.Exists(statusPath))
+                    string statusPath = "/sys/class/power_supply/BAT0/status";
+                    if (File.Exists(statusPath))
+                    {
+                        string status = File.ReadAllText(statusPath).Trim();
+                        metrics.IsCharging = status.Equals("Charging", StringComparison.OrdinalIgnoreCase);
+                    }
+                }
+                else
                 {
-                    string status = File.ReadAllText(statusPath).Trim();
-                    metrics.IsCharging = status.Equals("Charging", StringComparison.OrdinalIgnoreCase);
+                    _batteryAvailable = false;
                 }
             }
             catch
             {
-                // Fallback defaults
+                _batteryAvailable = false;
             }
         }
 
-        private double ParseKb(string line)
+        private static double ParseKb(string line)
         {
-            string[] parts = line.Split(':', StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length >= 2)
+            int colonIndex = line.IndexOf(':');
+            if (colonIndex >= 0)
             {
-                string valStr = parts[1].Replace("kB", "").Trim();
-                if (double.TryParse(valStr, out double kb))
+                ReadOnlySpan<char> span = line.AsSpan(colonIndex + 1).Trim();
+                int kbIndex = span.IndexOf("kB", StringComparison.OrdinalIgnoreCase);
+                if (kbIndex >= 0)
+                    span = span.Slice(0, kbIndex).Trim();
+
+                if (double.TryParse(span, out double kb))
                     return kb;
             }
             return 0;

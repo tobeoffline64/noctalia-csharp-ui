@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Noctalia Write
+Comment=High-Performance Zero-Allocation WordPad for Noctalia Wayland Shell
+Exec=Noctalia.Write %F
+Icon=accessories-text-editor
+Terminal=false
+Type=Application
+Categories=Office;WordProcessor;Utility;
+StartupNotify=true
+StartupWMClass=com.noctalia.write
+X-Wayland-AppID=com.noctalia.write
