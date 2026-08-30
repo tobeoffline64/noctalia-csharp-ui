@@ -16,7 +16,12 @@ namespace Noctalia.Tests.Unit
                 "src/Apps/Noctalia.Write/Noctalia.Write.csproj",
                 "src/Apps/Noctalia.Files/Noctalia.Files.csproj",
                 "src/Apps/Noctalia.About/Noctalia.About.csproj",
-                "src/Apps/Noctalia.ScrollBarLab/Noctalia.ScrollBarLab.csproj"
+                "src/Apps/Noctalia.ScrollBarLab/Noctalia.ScrollBarLab.csproj",
+                "src/Apps/Noctalia.Notes/Noctalia.Notes.csproj",
+                "src/Apps/Noctalia.Calc/Noctalia.Calc.csproj",
+                "src/Apps/Noctalia.Clock/Noctalia.Clock.csproj",
+                "src/Apps/Noctalia.Capture/Noctalia.Capture.csproj",
+                "src/Apps/Noctalia.Preview/Noctalia.Preview.csproj"
             };
 
             foreach (var relPath in projectPaths)

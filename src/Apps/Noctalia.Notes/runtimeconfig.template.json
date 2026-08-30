@@ -1,0 +1,9 @@
+{
+  "configProperties": {
+    "System.GC.Server": false,
+    "System.GC.Concurrent": true,
+    "System.GC.HeapHardLimitPercent": 30,
+    "System.GC.NoAffinitize": true,
+    "System.Globalization.Invariant": false
+  }
+}

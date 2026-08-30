@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Noctalia Clock
+Comment=World Clock, Millisecond Stopwatch, and Countdown Timer for Noctalia Shell
+Exec=Noctalia.Clock
+Icon=preferences-system-time
+Terminal=false
+Type=Application
+Categories=Utility;Clock;
+StartupNotify=true
+StartupWMClass=com.noctalia.clock
+X-Wayland-AppID=com.noctalia.clock

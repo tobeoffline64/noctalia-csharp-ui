@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Noctalia Notes
+Comment=Spatial Note-Taking & Markdown Workspace for Noctalia Shell
+Exec=Noctalia.Notes %F
+Icon=accessories-notes
+Terminal=false
+Type=Application
+Categories=Office;TextEditor;Utility;
+MimeType=text/plain;text/markdown;application/json;
+StartupNotify=true
+StartupWMClass=com.noctalia.notes
+X-Wayland-AppID=com.noctalia.notes

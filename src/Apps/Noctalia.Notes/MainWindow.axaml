@@ -1,0 +1,397 @@
+<controls:NoctaliaWindow xmlns="https://github.com/avaloniaui"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:controls="clr-namespace:Noctalia.UI.Controls;assembly=Noctalia.UI"
+                         xmlns:vm="clr-namespace:Noctalia.Notes.ViewModels"
+                         x:Class="Noctalia.Notes.MainWindow"
+                         x:DataType="vm:NotesViewModel"
+                         Title="Noctalia Notes"
+                         Width="1120" Height="740"
+                         MinWidth="850" MinHeight="550"
+                         WindowStartupLocation="CenterScreen"
+                         SystemDecorations="None"
+                         Background="Transparent">
+
+    <Border Background="{DynamicResource NoctaliaSurfaceBrush}"
+            BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            ClipToBounds="True">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+            <!-- ROW 0: CUSTOM TITLEBAR (44px) -->
+            <Border Grid.Row="0" Height="44" Background="{DynamicResource NoctaliaSurfaceVariantBrush}" BorderBrush="{DynamicResource NoctaliaOutlineBrush}" BorderThickness="0,0,0,1" Padding="16,0">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="24" Height="24" CornerRadius="6" Background="{DynamicResource NoctaliaPrimaryBrush}">
+                            <TextBlock Text="📒" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="NOCTALIA NOTES" FontWeight="Black" FontSize="14" LetterSpacing="1.2" Foreground="{DynamicResource NoctaliaPrimaryBrush}" VerticalAlignment="Center" />
+                        <Border Background="{DynamicResource NoctaliaSurfaceBrush}" CornerRadius="4" Padding="6,2" Margin="6,0,0,0">
+                            <TextBlock Text="{Binding SelectedFolder.Name}" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" VerticalAlignment="Center" />
+                        </Border>
+                    </StackPanel>
+
+                    <controls:NoctaliaInput x:Name="SearchInputBox"
+                                            Grid.Column="1"
+                                            Text="{Binding SearchText, Mode=TwoWay}"
+                                            Watermark="Search notes, tags, text (Ctrl+F)..."
+                                            LeadIcon="🔍"
+                                            Width="340"
+                                            VerticalAlignment="Center" />
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <controls:NoctaliaButton Size="Small"
+                                                Variant="Primary"
+                                                Content="＋ New Note"
+                                                Command="{Binding NewNoteCommand}"
+                                                ToolTip.Tip="Create Note (Ctrl+N)" />
+                        <Separator Width="1" Height="20" Background="{DynamicResource NoctaliaOutlineBrush}" />
+                        <Button Content="—" Click="OnMinimizeClicked" Classes="WinCtrlBtn" ToolTip.Tip="Minimize" />
+                        <Button Content="▢" Click="OnMaximizeClicked" Classes="WinCtrlBtn" ToolTip.Tip="Maximize" />
+                        <Button Content="✕" Click="OnCloseClicked" Classes="WinCloseBtn" ToolTip.Tip="Close" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ROW 1: FORMATTING & MODE TOOLBAR (44px) -->
+            <Border Grid.Row="1" Height="44" Background="{DynamicResource NoctaliaSurfaceVariantBrush}" BorderBrush="{DynamicResource NoctaliaOutlineBrush}" BorderThickness="0,0,0,1" Padding="12,0">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <controls:NoctaliaButton Size="Small"
+                                                Variant="Ghost"
+                                                Content="{Binding SelectedNote.IsPinned, StringFormat='📌 {0}'}"
+                                                Command="{Binding TogglePinCommand}"
+                                                IsEnabled="{Binding HasSelectedNote}"
+                                                ToolTip.Tip="Toggle Pin (Ctrl+P)" />
+                        <controls:NoctaliaButton Size="Small"
+                                                Variant="Ghost"
+                                                Content="🗑️ Delete"
+                                                Command="{Binding DeleteNoteCommand}"
+                                                IsEnabled="{Binding HasSelectedNote}"
+                                                ToolTip.Tip="Delete Note (Ctrl+D)" />
+                        <Separator Width="1" Height="20" Background="{DynamicResource NoctaliaOutlineBrush}" />
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="10,0">
+                        <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" IsEnabled="{Binding HasSelectedNote}">
+                            <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="B" FontWeight="Bold" Click="OnFormatBoldClicked" ToolTip.Tip="Bold (Ctrl+B)" />
+                            <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="I" FontStyle="Italic" Click="OnFormatItalicClicked" ToolTip.Tip="Italic (Ctrl+I)" />
+                            <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="H1" FontWeight="Bold" Click="OnHeading1Clicked" ToolTip.Tip="Heading 1" />
+                            <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="H2" FontWeight="Bold" Click="OnHeading2Clicked" ToolTip.Tip="Heading 2" />
+                            <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="&lt;/&gt;" Click="OnCodeClicked" ToolTip.Tip="Code Block" />
+                            <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="❝ Quote" Click="OnQuoteClicked" ToolTip.Tip="Quote Block" />
+                            <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="• List" Click="OnListClicked" ToolTip.Tip="Bullet List" />
+                            <controls:NoctaliaButton Size="Small" Variant="Ghost" Content="☑ Task" Click="OnChecklistClicked" ToolTip.Tip="Task Checklist" />
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <controls:NoctaliaSegmented x:Name="ModeSegmented"
+                                                Grid.Column="2"
+                                                SelectionChanged="OnModeSelectionChanged"
+                                                VerticalAlignment="Center">
+                        <ListBoxItem Content="📝 Edit" IsSelected="True" />
+                        <ListBoxItem Content="🌓 Split" />
+                        <ListBoxItem Content="👁️ Preview" />
+                    </controls:NoctaliaSegmented>
+                </Grid>
+            </Border>
+
+            <!-- ROW 2: 3-COLUMN SPATIAL LAYOUT -->
+            <Grid Grid.Row="2" ColumnDefinitions="220,280,*">
+
+                <!-- COLUMN 0: SIDEBAR (Folders & Tags) -->
+                <Border Grid.Column="0" Background="{DynamicResource NoctaliaSurfaceVariantBrush}" BorderBrush="{DynamicResource NoctaliaOutlineBrush}" BorderThickness="0,0,1,0">
+                    <ScrollViewer Padding="10" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="16">
+                            <StackPanel Spacing="4">
+                                <Grid ColumnDefinitions="*,Auto" Margin="6,0,6,4">
+                                    <TextBlock Text="FOLDERS" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" VerticalAlignment="Center" />
+                                    <controls:NoctaliaButton Grid.Column="1" Size="Small" Variant="Ghost" Content="＋" Padding="4,0" Click="OnNewFolderDialogClicked" ToolTip.Tip="Create Folder" />
+                                </Grid>
+
+                                <ItemsControl ItemsSource="{Binding Folders}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:NoteFolderViewModel">
+                                            <Border CornerRadius="6"
+                                                    Background="{DynamicResource NoctaliaSurfaceBrush}"
+                                                    Padding="8,6"
+                                                    Margin="0,1"
+                                                    Cursor="Hand"
+                                                    PointerPressed="OnFolderItemPointerPressed">
+                                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                                    <TextBlock Grid.Column="0" Text="{Binding Icon}" FontSize="13" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource NoctaliaOnSurfaceBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                    <Border Grid.Column="2" Background="{DynamicResource NoctaliaSurfaceVariantBrush}" CornerRadius="8" Padding="6,1" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding NoteCount}" FontSize="10" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+
+                            <StackPanel Spacing="4">
+                                <Grid ColumnDefinitions="*,Auto" Margin="6,0,6,4">
+                                    <TextBlock Text="TAGS" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" VerticalAlignment="Center" />
+                                    <Button Grid.Column="1" Content="Clear" Command="{Binding ClearTagFilterCommand}" FontSize="10" Background="Transparent" Foreground="{DynamicResource NoctaliaSecondaryBrush}" Padding="0" IsVisible="{Binding SelectedTag, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                </Grid>
+
+                                <ItemsControl ItemsSource="{Binding Tags}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:NoteTagViewModel">
+                                            <Border CornerRadius="12"
+                                                    Background="{DynamicResource NoctaliaSurfaceBrush}"
+                                                    BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+                                                    BorderThickness="1"
+                                                    Padding="8,3"
+                                                    Margin="2"
+                                                    Cursor="Hand"
+                                                    PointerPressed="OnTagItemPointerPressed">
+                                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                                    <TextBlock Text="{Binding DisplayName}" FontSize="11" Foreground="{DynamicResource NoctaliaSecondaryBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding Count}" FontSize="9" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- COLUMN 1: NOTES LIST (Search, Pin, List) -->
+                <Border Grid.Column="1" Background="{DynamicResource NoctaliaSurfaceBrush}" BorderBrush="{DynamicResource NoctaliaOutlineBrush}" BorderThickness="0,0,1,0">
+                    <Grid RowDefinitions="Auto,*">
+                        <Border Grid.Row="0" Height="28" Background="{DynamicResource NoctaliaSurfaceVariantBrush}" BorderBrush="{DynamicResource NoctaliaOutlineBrush}" BorderThickness="0,0,0,1" Padding="10,0">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Grid.Column="0" Text="{Binding FilteredNotes.Count, StringFormat='{}{0} Notes'}" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="Sorted by Modified" FontSize="10" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="8">
+                            <StackPanel Spacing="6">
+                                <StackPanel IsVisible="{Binding HasPinnedNotes}" Spacing="4">
+                                    <TextBlock Text="📌 PINNED" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource NoctaliaPrimaryBrush}" Margin="4,2" />
+                                    <ListBox ItemsSource="{Binding PinnedNotes}"
+                                             SelectedItem="{Binding SelectedNote, Mode=TwoWay}"
+                                             Background="Transparent"
+                                             BorderThickness="0">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:NoteItemViewModel">
+                                                <Border CornerRadius="8"
+                                                        Background="{DynamicResource NoctaliaSurfaceVariantBrush}"
+                                                        BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+                                                        BorderThickness="1"
+                                                        Padding="10"
+                                                        Margin="0,2">
+                                                    <StackPanel Spacing="4">
+                                                        <Grid ColumnDefinitions="*,Auto">
+                                                            <TextBlock Grid.Column="0" Text="{Binding Title}" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource NoctaliaOnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
+                                                            <TextBlock Grid.Column="1" Text="📌" FontSize="11" Margin="4,0,0,0" />
+                                                        </Grid>
+                                                        <TextBlock Text="{Binding PreviewSnippet}" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" TextTrimming="CharacterEllipsis" MaxLines="2" />
+                                                        <Grid ColumnDefinitions="Auto,*" Margin="0,2,0,0">
+                                                            <TextBlock Grid.Column="0" Text="{Binding FormattedModifiedDate}" FontSize="10" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                                                            <TextBlock Grid.Column="1" Text="{Binding TagsSummary}" FontSize="10" Foreground="{DynamicResource NoctaliaSecondaryBrush}" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" />
+                                                        </Grid>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <Separator Height="1" Background="{DynamicResource NoctaliaOutlineBrush}" Margin="4,6" />
+                                </StackPanel>
+
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="NOTES" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" Margin="4,2" />
+                                    <ListBox ItemsSource="{Binding UnpinnedNotes}"
+                                             SelectedItem="{Binding SelectedNote, Mode=TwoWay}"
+                                             Background="Transparent"
+                                             BorderThickness="0">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:NoteItemViewModel">
+                                                <Border CornerRadius="8"
+                                                        Background="{DynamicResource NoctaliaSurfaceVariantBrush}"
+                                                        BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+                                                        BorderThickness="1"
+                                                        Padding="10"
+                                                        Margin="0,2">
+                                                    <StackPanel Spacing="4">
+                                                        <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource NoctaliaOnSurfaceBrush}" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{Binding PreviewSnippet}" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" TextTrimming="CharacterEllipsis" MaxLines="2" />
+                                                        <Grid ColumnDefinitions="Auto,*" Margin="0,2,0,0">
+                                                            <TextBlock Grid.Column="0" Text="{Binding FormattedModifiedDate}" FontSize="10" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                                                            <TextBlock Grid.Column="1" Text="{Binding TagsSummary}" FontSize="10" Foreground="{DynamicResource NoctaliaSecondaryBrush}" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" />
+                                                        </Grid>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+
+                                <Border IsVisible="{Binding FilteredNotes.Count, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=0}" Padding="20">
+                                    <TextBlock Text="No notes found&#x0a;Press Ctrl+N to create one" TextAlignment="Center" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" FontSize="12" />
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <!-- COLUMN 2: EDITOR & PREVIEW PANE -->
+                <Border Grid.Column="2" Background="{DynamicResource NoctaliaSurfaceBrush}">
+                    <Grid>
+                        <!-- EDIT MODE -->
+                        <Grid RowDefinitions="Auto,Auto,*" Margin="24,16,24,16" IsVisible="{Binding Editor.IsEditMode}">
+                            <TextBox x:Name="NoteTitleBox"
+                                     Grid.Row="0"
+                                     Text="{Binding Editor.Title, Mode=TwoWay}"
+                                     FontSize="22"
+                                     FontWeight="Bold"
+                                     Background="Transparent"
+                                     Foreground="{DynamicResource NoctaliaOnSurfaceBrush}"
+                                     BorderThickness="0"
+                                     Watermark="Note Title..."
+                                     Margin="0,0,0,8" />
+
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="6" Margin="0,0,0,12">
+                                <ItemsControl ItemsSource="{Binding SelectedNote.Tags}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" Spacing="4" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <Border Background="{DynamicResource NoctaliaSurfaceVariantBrush}" BorderBrush="{DynamicResource NoctaliaOutlineBrush}" BorderThickness="1" CornerRadius="10" Padding="8,2">
+                                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                                    <TextBlock Text="{Binding StringFormat='#{0}'}" FontSize="11" Foreground="{DynamicResource NoctaliaSecondaryBrush}" />
+                                                    <Button Content="✕" FontSize="9" Padding="0" Background="Transparent" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" Click="OnRemoveTagClicked" Tag="{Binding}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <controls:NoctaliaInput x:Name="NewTagInputBox"
+                                                        Watermark="+ Tag"
+                                                        Text="{Binding Editor.NewTagInput, Mode=TwoWay}"
+                                                        KeyDown="OnNewTagKeyDown"
+                                                        Height="26"
+                                                        Width="90" />
+                            </StackPanel>
+
+                            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                                <TextBox x:Name="EditorBox"
+                                         Text="{Binding Editor.Content, Mode=TwoWay}"
+                                         AcceptsReturn="True"
+                                         AcceptsTab="True"
+                                         TextWrapping="Wrap"
+                                         FontSize="14"
+                                         FontFamily="Inter, Roboto, Consolas, sans-serif"
+                                         Background="Transparent"
+                                         Foreground="{DynamicResource NoctaliaOnSurfaceBrush}"
+                                         BorderThickness="0"
+                                         MinHeight="400"
+                                         TextChanged="OnEditorContentChanged" />
+                            </ScrollViewer>
+                        </Grid>
+
+                        <!-- SPLIT MODE -->
+                        <Grid ColumnDefinitions="*,1,*" IsVisible="{Binding Editor.IsSplitMode}" Margin="16">
+                            <Grid Grid.Column="0" RowDefinitions="Auto,*" Margin="0,0,10,0">
+                                <TextBox Text="{Binding Editor.Title, Mode=TwoWay}" FontSize="18" FontWeight="Bold" Background="Transparent" BorderThickness="0" Watermark="Title..." Margin="0,0,0,8" />
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                    <TextBox x:Name="SplitEditorBox"
+                                             Text="{Binding Editor.Content, Mode=TwoWay}"
+                                             AcceptsReturn="True"
+                                             AcceptsTab="True"
+                                             TextWrapping="Wrap"
+                                             FontSize="13"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             TextChanged="OnEditorContentChanged" />
+                                </ScrollViewer>
+                            </Grid>
+
+                            <Separator Grid.Column="1" Width="1" Background="{DynamicResource NoctaliaOutlineBrush}" />
+
+                            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Margin="10,0,0,0">
+                                <ContentControl x:Name="SplitPreviewHost" />
+                            </ScrollViewer>
+                        </Grid>
+
+                        <!-- PREVIEW MODE -->
+                        <ScrollViewer IsVisible="{Binding Editor.IsPreviewMode}" Padding="36,24" VerticalScrollBarVisibility="Auto">
+                            <StackPanel MaxWidth="800" HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding Editor.Title}" FontSize="28" FontWeight="Black" Foreground="{DynamicResource NoctaliaPrimaryBrush}" Margin="0,0,0,16" />
+                                <ContentControl x:Name="FullPreviewHost" />
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Empty Selection Overlay -->
+                        <Border Background="{DynamicResource NoctaliaSurfaceBrush}"
+                                IsVisible="{Binding HasSelectedNote, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=False}">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+                                <TextBlock Text="📒" FontSize="48" HorizontalAlignment="Center" />
+                                <TextBlock Text="No Note Selected" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource NoctaliaOnSurfaceBrush}" HorizontalAlignment="Center" />
+                                <TextBlock Text="Select a note from the list or create a new one with Ctrl+N" FontSize="12" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" HorizontalAlignment="Center" />
+                                <controls:NoctaliaButton Content="＋ Create Note" Command="{Binding NewNoteCommand}" HorizontalAlignment="Center" Margin="0,8,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ROW 3: STATUS BAR (32px) -->
+            <Border Grid.Row="3" Height="32" Background="{DynamicResource NoctaliaSurfaceVariantBrush}" BorderBrush="{DynamicResource NoctaliaOutlineBrush}" BorderThickness="0,1,0,0" Padding="16,0">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Editor.WordCount, StringFormat='Words: {0}'}" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                        <TextBlock Text="•" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                        <TextBlock Text="{Binding Editor.CharCount, StringFormat='Characters: {0}'}" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                        <TextBlock Text="•" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                        <TextBlock Text="{Binding Editor.LineCount, StringFormat='Lines: {0}'}" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="1" Text="{Binding StatusMessage}" FontSize="11" Foreground="{DynamicResource NoctaliaOnSurfaceVariantBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <TextBlock Text="Markdown • UTF-8 • Native AOT" FontSize="11" Foreground="{DynamicResource NoctaliaPrimaryBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+
+    <Window.Styles>
+        <Style Selector="Button.WinCtrlBtn">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnSurfaceBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.WinCloseBtn">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource NoctaliaErrorBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+    </Window.Styles>
+</controls:NoctaliaWindow>

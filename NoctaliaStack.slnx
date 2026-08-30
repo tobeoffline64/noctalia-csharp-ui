@@ -12,6 +12,11 @@
     <Project Path="src/Apps/Noctalia.Write/Noctalia.Write.csproj" />
     <Project Path="src/Apps/Noctalia.About/Noctalia.About.csproj" />
     <Project Path="src/Apps/Noctalia.ScrollBarLab/Noctalia.ScrollBarLab.csproj" />
+    <Project Path="src/Apps/Noctalia.Notes/Noctalia.Notes.csproj" />
+    <Project Path="src/Apps/Noctalia.Calc/Noctalia.Calc.csproj" />
+    <Project Path="src/Apps/Noctalia.Clock/Noctalia.Clock.csproj" />
+    <Project Path="src/Apps/Noctalia.Capture/Noctalia.Capture.csproj" />
+    <Project Path="src/Apps/Noctalia.Preview/Noctalia.Preview.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Noctalia.Tests/Noctalia.Tests.csproj" />

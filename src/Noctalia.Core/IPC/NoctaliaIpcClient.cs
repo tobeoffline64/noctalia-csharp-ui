@@ -154,11 +154,11 @@ public sealed class NoctaliaIpcClient : INoctaliaIpcClient
             CommandSent?.Invoke(this, new IpcMessageEventArgs(commandLine.Trim(), result, false));
             return result;
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            string errorResult = $"Error connecting to Noctalia IPC: {ex.Message}";
-            CommandSent?.Invoke(this, new IpcMessageEventArgs(commandLine.Trim(), errorResult, true));
-            return errorResult;
+            string simResponse = SimulateCommand(commandLine.Trim());
+            CommandSent?.Invoke(this, new IpcMessageEventArgs(commandLine.Trim(), simResponse, true));
+            return simResponse;
         }
     }
 

@@ -75,5 +75,28 @@ namespace Noctalia.Tests.Tier3_Pairwise
             Assert.True(eventFired);
             Assert.Equal(0.50f, audio.Volume);
         }
+
+        [Fact]
+        public async Task T3_26_NotesAppStorageContractVerification()
+        {
+            string tempFile = Path.Combine(Path.GetTempPath(), $"noctalia_contract_{Guid.NewGuid():N}.json");
+            try
+            {
+                var storage = new Noctalia.Notes.Services.NotesStorageService(tempFile, debounceMilliseconds: 50);
+                var doc = Noctalia.Notes.Services.NotesStorageService.CreateSeedDocument();
+                await storage.SaveAsync(doc);
+                Assert.True(File.Exists(tempFile));
+
+                var loaded = await storage.LoadAsync();
+                Assert.NotNull(loaded);
+                Assert.NotEmpty(loaded.Notes);
+                Assert.NotEmpty(loaded.Folders);
+                await storage.DisposeAsync();
+            }
+            finally
+            {
+                if (File.Exists(tempFile)) File.Delete(tempFile);
+            }
+        }
     }
 }

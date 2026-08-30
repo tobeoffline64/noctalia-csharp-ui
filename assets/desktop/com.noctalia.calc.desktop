@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Noctalia Calc
+Comment=Standard, Scientific, and Programmer Calculator for Noctalia Shell
+Exec=Noctalia.Calc
+Icon=accessories-calculator
+Terminal=false
+Type=Application
+Categories=Utility;Calculator;
+StartupNotify=true
+StartupWMClass=com.noctalia.calc
+X-Wayland-AppID=com.noctalia.calc

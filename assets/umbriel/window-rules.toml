@@ -35,3 +35,34 @@ default_size = [960, 680]
 match.app_id = "^com\\.noctalia\\.files$"
 default_floating = false
 default_size = [1020, 680]
+
+[[window_rule]]
+match.app_id = "^com\\.noctalia\\.notes$"
+default_floating = false
+default_size = [1040, 700]
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^com\\.noctalia\\.calc$"
+default_floating = true
+default_size = [460, 680]
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^com\\.noctalia\\.clock$"
+default_floating = true
+default_size = [760, 560]
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^com\\.noctalia\\.capture$"
+default_floating = true
+default_size = [640, 480]
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^com\\.noctalia\\.preview$"
+default_floating = true
+default_size = [960, 720]
+default_position = { x = 0, y = 0, anchor = "center" }
+

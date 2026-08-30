@@ -1,0 +1,69 @@
+<controls:NoctaliaWindow xmlns="https://github.com/avaloniaui"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:controls="clr-namespace:Noctalia.UI.Controls;assembly=Noctalia.UI"
+                         x:Class="Noctalia.Preview.MainWindow"
+                         Title="Noctalia Preview"
+                         Width="960" Height="720"
+                         WindowStartupLocation="CenterScreen"
+                         SystemDecorations="None"
+                         Background="Transparent">
+
+    <Border Background="{DynamicResource NoctaliaSurfaceBrush}"
+            BorderBrush="{DynamicResource NoctaliaOutlineBrush}"
+            BorderThickness="1"
+            CornerRadius="12"
+            ClipToBounds="True">
+        <Grid RowDefinitions="Auto,*">
+
+            <!-- Titlebar -->
+            <Border Grid.Row="0" Height="44" Background="{DynamicResource NoctaliaSurfaceVariantBrush}" BorderBrush="{DynamicResource NoctaliaOutlineBrush}" BorderThickness="0,0,0,1" Padding="16,0">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="24" Height="24" CornerRadius="6" Background="{DynamicResource NoctaliaPrimaryBrush}">
+                            <TextBlock Text="🖼️" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="NOCTALIA PREVIEW" FontWeight="Black" FontSize="14" LetterSpacing="1.2" Foreground="{DynamicResource NoctaliaPrimaryBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <Button Content="—" Click="OnMinimizeClicked" Classes="WinCtrlBtn" />
+                        <Button Content="▢" Click="OnMaximizeClicked" Classes="WinCtrlBtn" />
+                        <Button Content="✕" Click="OnCloseClicked" Classes="WinCloseBtn" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Content Area -->
+            <Grid Grid.Row="1">
+                <TextBlock Text="Noctalia Preview"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource NoctaliaOnSurfaceBrush}"
+                           FontSize="18" />
+            </Grid>
+        </Grid>
+    </Border>
+
+    <Window.Styles>
+        <Style Selector="Button.WinCtrlBtn">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource NoctaliaOnSurfaceBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.WinCloseBtn">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource NoctaliaErrorBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+    </Window.Styles>
+</controls:NoctaliaWindow>

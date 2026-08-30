@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Noctalia Preview
+Comment=High-Speed Zero-Copy Image and Document Viewer for Noctalia Wayland Shell
+Exec=Noctalia.Preview %F
+Icon=image-viewer
+Terminal=false
+Type=Application
+Categories=Graphics;Viewer;
+MimeType=image/png;image/jpeg;image/webp;image/svg+xml;image/bmp;image/gif;application/pdf;text/plain;text/markdown;
+StartupNotify=true
+StartupWMClass=com.noctalia.preview
+X-Wayland-AppID=com.noctalia.preview

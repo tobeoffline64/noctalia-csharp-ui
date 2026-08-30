@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Noctalia Capture
+Comment=Screen Snapshot, Region Selector, and Video Recording Utility for Noctalia Shell
+Exec=Noctalia.Capture
+Icon=accessories-screenshot
+Terminal=false
+Type=Application
+Categories=Utility;AudioVideo;Recorder;
+StartupNotify=true
+StartupWMClass=com.noctalia.capture
+X-Wayland-AppID=com.noctalia.capture

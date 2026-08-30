@@ -31,6 +31,11 @@
     <ProjectReference Include="..\..\src\Apps\Noctalia.Files\Noctalia.Files.csproj" />
     <ProjectReference Include="..\..\src\Apps\Noctalia.About\Noctalia.About.csproj" />
     <ProjectReference Include="..\..\src\Apps\Noctalia.ScrollBarLab\Noctalia.ScrollBarLab.csproj" />
+    <ProjectReference Include="..\..\src\Apps\Noctalia.Notes\Noctalia.Notes.csproj" />
+    <ProjectReference Include="..\..\src\Apps\Noctalia.Calc\Noctalia.Calc.csproj" />
+    <ProjectReference Include="..\..\src\Apps\Noctalia.Clock\Noctalia.Clock.csproj" />
+    <ProjectReference Include="..\..\src\Apps\Noctalia.Capture\Noctalia.Capture.csproj" />
+    <ProjectReference Include="..\..\src\Apps\Noctalia.Preview\Noctalia.Preview.csproj" />
   </ItemGroup>
 
 </Project>
